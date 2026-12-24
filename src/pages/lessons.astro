@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import lessons from '../data/lessons.json';
+---
+<Base title="All thirty days | Minute English" description="Thirty one-minute lessons in American pronunciation for Indian English speakers, from the soft T to question tunes.">
+<section class="wrap">
+<h1>All thirty days</h1>
+<p class="lead" data-count>One minute each. Go in order, or jump to the sound you need.</p>
+<ol>{lessons.map((l) => <li data-n={l.n}><a href={`/day/${l.n}`}><span>Day {l.n}</span><b>{l.name}</b><i>{l.word}</i><em hidden>Done</em></a></li>)}</ol>
+</section>
+</Base>
+<script>
+import { done, total } from '../scripts/progress.js';
+const d = done();
+for (const n of d) document.querySelector(`[data-n="${n}"] em`).hidden = false;
+if (d.length) document.querySelector('[data-count]').textContent = d.length >= total ? 'All thirty done. Go back to day 1 and hear the difference.' : `${d.length} of ${total} done.`;
+</script>
+<style>
+.wrap { padding-top: 24px } .lead { margin: 16px 0 32px }
+ol { list-style: none; margin: 0; padding: 12px; background: #fff; border-radius: 28px }
+li + li { border-top: 2px solid var(--mist) }
+li a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; padding: 14px 16px; min-height: 56px; text-decoration: none; border-radius: 14px } li a:hover { background: var(--mist); color: var(--ink) }
+span { width: 58px } b { font-size: 20px; font-weight: 700; flex: 0 0 220px } i { font-style: normal; color: var(--grey); flex: 1 1 120px } em { font-style: normal; font-weight: 700; color: var(--red) } em[hidden] { display: none }
+@media (max-width: 560px) { b { flex: 1 1 160px } i { flex-basis: 100%; padding-left: 76px } }
+</style>

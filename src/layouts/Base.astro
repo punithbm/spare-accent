@@ -1,0 +1,74 @@
+---
+import '@fontsource-variable/rethink-sans';
+import '../styles.css';
+import site from '../data/site.json';
+const { title, description, image = '/og.png', noindex = false } = Astro.props;
+const url = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site);
+const social = site.instagram || site.youtube;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={new URL(image, Astro.site)}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFC21A">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="wrap bar">
+<a class="brand" href="/">Minute English</a>
+<nav aria-label="Main">
+<a href="/lessons">Lessons</a>
+<a href="/#minute">How it works</a>
+<a href="#follow">{social ? 'Follow' : 'Reminder'}</a>
+</nav>
+</header>
+<main id="main"><slot /></main>
+<footer id="follow">
+<div class="wrap foot">
+<h2>Get tomorrow’s minute</h2>
+<p class="lead">One video a day for thirty days. Free, with no sign-up.</p>
+<div class="row">
+{site.instagram && <a class="btn" href={site.instagram}>Instagram</a>}
+{site.youtube && <a class="btn" href={site.youtube}>YouTube Shorts</a>}
+<a class="btn" data-gcal href="/today">Remind me in Google Calendar</a>
+<button class={social ? 'btn line' : 'btn'} type="button" data-ics>Other calendars</button>
+</div>
+<p class="small">The reminder is set for 8 am every day for thirty days, starting tomorrow. You can change the time in your calendar.</p>
+<div class="end"><span>Minute English. Made in Bangalore.</span><span>The voice is AI-generated. Your recordings never leave your device.</span></div>
+</div>
+</footer>
+<script>
+// Reminders are made in the browser, so there is no list of people to keep.
+const start = new Date(); start.setDate(start.getDate() + 1);
+const p = (n) => String(n).padStart(2, '0');
+const day = `${start.getFullYear()}${p(start.getMonth() + 1)}${p(start.getDate())}`;
+const from = `${day}T080000`, to = `${day}T080500`, rule = 'RRULE:FREQ=DAILY;COUNT=30';
+const link = `${location.origin}/today`, title = 'Minute English: one minute of practice';
+const g = document.querySelector('[data-gcal]');
+g.href = `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: title, details: link, dates: `${from}/${to}`, recur: rule })}`;
+g.target = '_blank'; g.rel = 'noopener';
+document.querySelector('[data-ics]').addEventListener('click', () => {
+  const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Minute English//EN', 'BEGIN:VEVENT', `UID:${day}@minute-english`, `DTSTAMP:${stamp}`,
+    `DTSTART:${from}`, `DTEND:${to}`, rule, `SUMMARY:${title}`, `DESCRIPTION:${link}`, `URL:${link}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${title}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  a.download = 'minute-english.ics'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+});
+</script>
+</body>
+</html>

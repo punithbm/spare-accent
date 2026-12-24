@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import Phone from '../../components/Phone.astro';
+import Parts from '../../components/Parts.astro';
+import lessons from '../../data/lessons.json';
+export function getStaticPaths() { return lessons.map((l) => ({ params: { n: String(l.n) }, props: { l } })); }
+const { l } = Astro.props;
+const prev = lessons[l.n - 2], next = lessons[l.n];
+const m = `/media/${l.n}`;
+---
+<Base title={`Day ${l.n}: ${l.name} | Minute English`} description={`How to say “${l.word}” in American English. ${l.tip}`}>
+<section class="wrap lesson">
+<div class="side"><Phone n={l.n} name={l.name} /></div>
+<article>
+<p class="day">Day {l.n} of {lessons.length}</p>
+<h1>{l.name}</h1>
+<div class="card">
+<div><div class="plain">{l.word}</div><Parts parts={l.parts} /></div>
+<p class="tip">{l.tip}</p>
+<div class="say"><b>Say it out loud</b><p>“{l.line}”</p></div>
+</div>
+</article>
+</section>
+<section class="navy">
+<div class="wrap" data-lab data-line={`${m}/line.m4a`}>
+<h2>Compare yourself</h2>
+<p class="sub">Listen, then record the sentence and play the two back to back.</p>
+<div class="grid">
+<div><h3>1. Listen</h3><div class="row"><button class="btn sun" type="button" data-play={`${m}/word.m4a`}>Word</button><button class="btn sun" type="button" data-play={`${m}/word_slow.m4a`}>Word, slow</button><button class="btn sun" type="button" data-play={`${m}/line.m4a`}>Sentence</button><button class="btn sun" type="button" data-play={`${m}/line_slow.m4a`}>Sentence, slow</button></div></div>
+<div><h3>2. Record</h3><div class="row"><button class="btn sun" type="button" data-rec>Record</button></div></div>
+<div><h3>3. Compare</h3><div class="row"><button class="btn sun" type="button" data-both disabled>Play both</button><button class="btn sun" type="button" data-mine disabled>Only mine</button></div></div>
+</div>
+<p class="note" role="status" data-note>Recordings stay in this tab and disappear when you close it.</p>
+</div>
+</section>
+<section class="white">
+<div class="wrap finish">
+<button class="btn" type="button" aria-pressed="false" data-done={l.n}>Mark day {l.n} done</button>
+<button class="btn line" type="button" data-share={`Day ${l.n}: ${l.name}. One minute of American English practice.`}>Share this lesson</button>
+<nav aria-label="Days">{prev && <a href={`/day/${prev.n}`}>Back: {prev.name}</a>}{next ? <a href={`/day/${next.n}`}>Next: {next.name}</a> : <a href="/day/1">Back to day 1</a>}</nav>
+</div>
+</section>
+</Base>
+<script>
+import { done, set } from '../../scripts/progress.js';
+import { play, stop } from '../../scripts/clips.js';
+const $ = (s) => document.querySelector(s);
+const lab = $('[data-lab]'), rec = $('[data-rec]'), both = $('[data-both]'), mine = $('[data-mine]'), note = $('[data-note]');
+let mr = null, url = null, busy = false, timer;
+const LIMIT = 10;
+const finish = () => { if (mr?.state === 'recording') mr.stop(); };
+rec.addEventListener('click', async () => {
+  if (mr?.state === 'recording') return finish();
+  if (busy) return;
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { note.textContent = 'This browser can’t record. Open the page in Chrome or Safari.'; return; }
+  busy = true; stop(); document.querySelectorAll('video').forEach((v) => v.pause());
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) {
+    note.textContent = e.name === 'NotFoundError' ? 'No microphone was found on this device.' : 'The microphone is blocked. Allow it for this site in your browser settings, then press Record again.';
+    busy = false; return;
+  }
+  try {
+    const parts = [];
+    mr = new MediaRecorder(stream);
+    mr.ondataavailable = (e) => e.data.size && parts.push(e.data);
+    mr.onstop = () => {
+      clearTimeout(timer); stream.getTracks().forEach((t) => t.stop()); rec.textContent = 'Record again';
+      if (!parts.length) { note.textContent = 'Nothing was recorded. Try once more.'; return; }
+      if (url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(new Blob(parts, { type: mr.mimeType }));
+      both.disabled = mine.disabled = false;
+      note.textContent = 'Got it. Play both and listen for the big syllables.';
+    };
+    mr.start(); rec.textContent = 'Stop'; note.textContent = `Recording. Say the sentence, then press Stop. It stops by itself after ${LIMIT} seconds.`;
+    timer = setTimeout(finish, LIMIT * 1000);
+  } catch { stream.getTracks().forEach((t) => t.stop()); note.textContent = 'Recording didn’t start. Try once more.'; }
+  busy = false;
+});
+for (const b of document.querySelectorAll('[data-play], [data-both], [data-mine], .play')) b.addEventListener('click', finish);
+mine.addEventListener('click', () => play(url));
+both.addEventListener('click', async () => { if (await play(lab.dataset.line)) play(url); });
+
+const d = $('[data-done]'), n = Number(d.dataset.done);
+const paint = () => { const on = done().includes(n); d.setAttribute('aria-pressed', String(on)); d.textContent = on ? `Day ${n} is done` : `Mark day ${n} done`; };
+d.addEventListener('click', () => { set(n, !done().includes(n)); paint(); }); paint();
+$('video').addEventListener('ended', () => { set(n, true); paint(); });
+
+const s = $('[data-share]');
+s.addEventListener('click', async () => {
+  const text = s.dataset.share, link = location.origin + location.pathname;
+  if (navigator.share) { try { await navigator.share({ title: document.title, text, url: link }); } catch { /* closed */ } }
+  else window.open(`https://wa.me/?text=${encodeURIComponent(`${text} ${link}`)}`, '_blank', 'noopener');
+});
+</script>
+<style>
+.lesson { padding-top: 24px; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: center }
+.side { flex: 1 1 310px; min-width: 0 } article { flex: 2 1 420px; min-width: 0 }
+.day { font-weight: 700; font-size: 20px } h1 { margin: 4px 0 24px }
+.card { background: #fff; border-radius: 28px; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 24px } .tip { font-size: 19px; max-width: 34em }
+.sub { margin: 8px 0 32px; color: var(--haze) } .grid { display: grid; gap: 28px 40px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) }
+h3 { margin: 0 0 12px; font-size: 22px } .note { margin-top: 28px; color: var(--haze) }
+.finish { padding-block: 40px; display: flex; flex-wrap: wrap; gap: 12px } .finish nav { flex: 1 1 300px; justify-content: flex-end } .finish nav a { text-decoration: underline }
+</style>

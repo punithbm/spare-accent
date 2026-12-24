@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.vercel
+.env*
+.DS_Store
+._*
+__pycache__
+studio/*
+!studio/captions.md

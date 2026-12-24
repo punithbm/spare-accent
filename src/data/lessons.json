@@ -1,0 +1,609 @@
+[
+ {
+  "n": 1,
+  "name": "The soft T",
+  "word": "water",
+  "parts": [
+   {
+    "t": "WAH",
+    "big": true
+   },
+   {
+    "t": "der",
+    "big": false
+   }
+  ],
+  "tip": "Between vowels, when the second is unstressed, an American T becomes a quick, light D. Tap the ridge behind your top teeth and move on.",
+  "line": "Better get a bottle of water."
+ },
+ {
+  "n": 2,
+  "name": "The strong R",
+  "word": "car",
+  "parts": [
+   {
+    "t": "KARR",
+    "big": true
+   }
+  ],
+  "tip": "Always finish the R. Pull your tongue back without letting it touch the roof of your mouth, and hold the sound.",
+  "line": "Park the car near the door."
+ },
+ {
+  "n": 3,
+  "name": "V and W",
+  "word": "very well",
+  "parts": [
+   {
+    "t": "VEH",
+    "big": true
+   },
+   {
+    "t": "ree",
+    "big": false,
+    "gap": true
+   },
+   {
+    "t": "WEL",
+    "big": true
+   }
+  ],
+  "tip": "For V, rest your top teeth on your lower lip and buzz. For W, round your lips and keep your teeth out of it.",
+  "line": "We’ll visit the village on Wednesday."
+ },
+ {
+  "n": 4,
+  "name": "The two THs",
+  "word": "think, this",
+  "parts": [
+   {
+    "t": "THINK",
+    "big": true,
+    "gap": true
+   },
+   {
+    "t": "THIS",
+    "big": true
+   }
+  ],
+  "tip": "Put the tip of your tongue lightly between your teeth and let air flow. Add voice for “this”, only air for “think”.",
+  "line": "I think this is the third one.",
+  "apart": true
+ },
+ {
+  "n": 5,
+  "name": "The puff of air",
+  "word": "paper",
+  "parts": [
+   {
+    "t": "PAY",
+    "big": true
+   },
+   {
+    "t": "per",
+    "big": false
+   }
+  ],
+  "tip": "P, T and K get a small burst of air at the start of a stressed syllable. Hold your palm near your lips to feel it. After an S, as in “spy”, there is no puff.",
+  "line": "Pay Tim ten dollars for the tickets."
+ },
+ {
+  "n": 6,
+  "name": "Moving stress",
+  "word": "photographer",
+  "parts": [
+   {
+    "t": "fuh",
+    "big": false
+   },
+   {
+    "t": "TAH",
+    "big": true
+   },
+   {
+    "t": "gruh",
+    "big": false
+   },
+   {
+    "t": "fer",
+    "big": false
+   }
+  ],
+  "tip": "Stretch one syllable and rush the rest. In “photograph” the stress is on the first syllable; here it moves to the second.",
+  "line": "The photographer took one photograph."
+ },
+ {
+  "n": 7,
+  "name": "Sentence rhythm",
+  "word": "I’ll call you tomorrow",
+  "parts": [
+   {
+    "t": "I’ll",
+    "big": false,
+    "gap": true
+   },
+   {
+    "t": "CALL",
+    "big": true,
+    "gap": true
+   },
+   {
+    "t": "yuh",
+    "big": false,
+    "gap": true
+   },
+   {
+    "t": "tuh",
+    "big": false
+   },
+   {
+    "t": "MAR",
+    "big": true
+   },
+   {
+    "t": "oh",
+    "big": false
+   }
+  ],
+  "tip": "Land on the words that carry meaning and let the small words shrink. This changes how you sound more than any single letter.",
+  "line": "I’ll call you tomorrow about the meeting.",
+  "say_word": "I'll call [you](/jə/) [tomorrow](/təmˈɑɹO/)",
+  "say_line": "I'll call [you](/jə/) [tomorrow](/təmˈɑɹO/) about the meeting."
+ },
+ {
+  "n": 8,
+  "name": "Rich or reach",
+  "word": "rich, reach",
+  "parts": [
+   {
+    "t": "RICH",
+    "big": true,
+    "gap": true
+   },
+   {
+    "t": "REECH",
+    "big": true
+   }
+  ],
+  "tip": "For “rich”, relax your mouth and keep it quick. For “reach”, smile a little and hold the vowel longer.",
+  "line": "It’s easy to reach the big kitchen.",
+  "apart": true
+ },
+ {
+  "n": 9,
+  "name": "The wide A",
+  "word": "class",
+  "parts": [
+   {
+    "t": "KLASS",
+    "big": true
+   }
+  ],
+  "tip": "Drop your jaw and spread your lips, as in “cat”. Americans use this same sound in class, ask, last and half.",
+  "line": "Ask the class after lunch."
+ },
+ {
+  "n": 10,
+  "name": "The open O",
+  "word": "hot",
+  "parts": [
+   {
+    "t": "HAHT",
+    "big": true
+   }
+  ],
+  "tip": "Open wide and leave your lips unrounded. It is close to the “ah” you say for a doctor.",
+  "line": "Stop at the shop for a hot chocolate."
+ },
+ {
+  "n": 11,
+  "name": "The long O",
+  "word": "home",
+  "parts": [
+   {
+    "t": "HOHM",
+    "big": true
+   }
+  ],
+  "tip": "This vowel moves. Start with loose lips, then close them into a small circle as if you are about to whistle.",
+  "line": "I won’t go home alone."
+ },
+ {
+  "n": 12,
+  "name": "The long A",
+  "word": "late",
+  "parts": [
+   {
+    "t": "LAYT",
+    "big": true
+   }
+  ],
+  "tip": "This vowel moves too. Start with “eh” and slide up towards “ee” before you close the word.",
+  "line": "They came late on the same day."
+ },
+ {
+  "n": 13,
+  "name": "The lazy vowel",
+  "word": "banana",
+  "parts": [
+   {
+    "t": "buh",
+    "big": false
+   },
+   {
+    "t": "NA",
+    "big": true
+   },
+   {
+    "t": "nuh",
+    "big": false
+   }
+  ],
+  "tip": "Unstressed vowels often fade to a short, lazy “uh”. Only the middle of “banana” gets a full vowel.",
+  "line": "I had a banana and a sandwich."
+ },
+ {
+  "n": 14,
+  "name": "The dark L",
+  "word": "full",
+  "parts": [
+   {
+    "t": "FULL",
+    "big": true
+   }
+  ],
+  "tip": "At the end of a word, pull the back of your tongue up and back as you make the L. It should sound deep, almost like “fuol”.",
+  "line": "Call me when the hall is full."
+ },
+ {
+  "n": 15,
+  "name": "One sound: ER",
+  "word": "work",
+  "parts": [
+   {
+    "t": "WERK",
+    "big": true
+   }
+  ],
+  "tip": "Go straight to the R. There is no separate vowel before it, so hold “er” as one long sound.",
+  "line": "The first nurse works on Thursday."
+ },
+ {
+  "n": 16,
+  "name": "The missing T",
+  "word": "twenty",
+  "parts": [
+   {
+    "t": "TWEN",
+    "big": true
+   },
+   {
+    "t": "ee",
+    "big": false
+   }
+  ],
+  "tip": "After an N, Americans often drop the T in everyday speech. Go from the N straight to the next vowel.",
+  "line": "I met twenty people at the center.",
+  "say_word": "[twenty](/twˈɛni/)",
+  "say_line": "I met [twenty](/twˈɛni/) people at the [center](/sˈɛnəɹ/)."
+ },
+ {
+  "n": 17,
+  "name": "The caught T",
+  "word": "button",
+  "parts": [
+   {
+    "t": "BUH",
+    "big": true
+   },
+   {
+    "t": "tn",
+    "big": false
+   }
+  ],
+  "tip": "Catch the air in your throat for the T, then let the N out through your nose. There is no vowel before the N.",
+  "line": "I’ve forgotten which button it was.",
+  "say_word": "[button](/bˈʌtᵊn/)"
+ },
+ {
+  "n": 18,
+  "name": "Starting with S",
+  "word": "school",
+  "parts": [
+   {
+    "t": "SKOOL",
+    "big": true
+   }
+  ],
+  "tip": "Begin on the S itself, like a small hiss. Do not add “ee” or “ih” before it.",
+  "line": "The school is on a small street."
+ },
+ {
+  "n": 19,
+  "name": "The buzzing S",
+  "word": "days",
+  "parts": [
+   {
+    "t": "DAYZ",
+    "big": true
+   }
+  ],
+  "tip": "When you add an S after a vowel or a voiced sound, it buzzes like a Z. Touch your throat; it should keep vibrating.",
+  "line": "He was busy for three days."
+ },
+ {
+  "n": 20,
+  "name": "The ED ending",
+  "word": "worked",
+  "parts": [
+   {
+    "t": "WERKT",
+    "big": true
+   }
+  ],
+  "tip": "After sounds like K, P and S, the ending is just a quick T. It does not add a syllable.",
+  "line": "I worked, cooked and walked home."
+ },
+ {
+  "n": 21,
+  "name": "The soft ZH",
+  "word": "usually",
+  "parts": [
+   {
+    "t": "YOO",
+    "big": true
+   },
+   {
+    "t": "zhoo",
+    "big": false
+   },
+   {
+    "t": "uh",
+    "big": false
+   },
+   {
+    "t": "lee",
+    "big": false
+   }
+  ],
+  "tip": "Make a “sh” and switch your voice on. The same sound sits in the middle of measure, vision and decision.",
+  "line": "I usually measure it twice.",
+  "say_word": "[usually](/jˈuʒuəli/)",
+  "say_line": "I [usually](/jˈuʒuəli/) measure it twice."
+ },
+ {
+  "n": 22,
+  "name": "Z, not J",
+  "word": "zero",
+  "parts": [
+   {
+    "t": "ZEER",
+    "big": true
+   },
+   {
+    "t": "oh",
+    "big": false
+   }
+  ],
+  "tip": "Keep your tongue tip close to the ridge without touching it, so the air never stops. For J, the air stops first, then bursts out.",
+  "line": "The zip code has two zeros."
+ },
+ {
+  "n": 23,
+  "name": "Linking words",
+  "word": "turn it off",
+  "parts": [
+   {
+    "t": "TER",
+    "big": true
+   },
+   {
+    "t": "ni",
+    "big": false
+   },
+   {
+    "t": "DOFF",
+    "big": true
+   }
+  ],
+  "tip": "Join a final consonant to the next vowel so three words sound like one. The T in “it” becomes a soft D.",
+  "line": "Pick it up and turn it off.",
+  "say_word": "[turn](/tˈɜɹn/) [it](/ɪT/) [off](/ˈɔf/)",
+  "say_line": "[Pick](/pˈɪk/) [it](/ɪT/) [up](/ˈʌp/) and [turn](/tˈɜɹn/) [it](/ɪT/) [off](/ˈɔf/)."
+ },
+ {
+  "n": 24,
+  "name": "Noun or verb",
+  "word": "a record, to record",
+  "parts": [
+   {
+    "t": "uh",
+    "big": false,
+    "gap": true
+   },
+   {
+    "t": "REH",
+    "big": true
+   },
+   {
+    "t": "kerd",
+    "big": false,
+    "gap": true
+   },
+   {
+    "t": "tuh",
+    "big": false,
+    "gap": true
+   },
+   {
+    "t": "rih",
+    "big": false
+   },
+   {
+    "t": "KORD",
+    "big": true
+   }
+  ],
+  "tip": "For the noun, stress the first part. For the verb, stress the second. Present, object and permit work the same way.",
+  "line": "Record the song and break the record.",
+  "say_word": "a [record](/ɹˈɛkəɹd/), to [record](/ɹəkˈɔɹd/)",
+  "say_line": "[Record](/ɹəkˈɔɹd/) the song and break the [record](/ɹˈɛkəɹd/)."
+ },
+ {
+  "n": 25,
+  "name": "Paired nouns",
+  "word": "credit card",
+  "parts": [
+   {
+    "t": "KREH",
+    "big": true
+   },
+   {
+    "t": "dit",
+    "big": false,
+    "gap": true
+   },
+   {
+    "t": "kard",
+    "big": false
+   }
+  ],
+  "tip": "When two nouns make one thing, you usually stress the first and let the second drop. Phone number and bus stop work the same way.",
+  "line": "My credit card is in my backpack.",
+  "say_word": "[credit](/kɹˈɛdət/) [card](/kˌɑɹd/)",
+  "say_line": "My [credit](/kɹˈɛdət/) [card](/kˌɑɹd/) is in my backpack."
+ },
+ {
+  "n": 26,
+  "name": "Vanishing syllables",
+  "word": "comfortable",
+  "parts": [
+   {
+    "t": "KUMF",
+    "big": true
+   },
+   {
+    "t": "ter",
+    "big": false
+   },
+   {
+    "t": "bul",
+    "big": false
+   }
+  ],
+  "tip": "It looks like four syllables, but most Americans say three. Every, chocolate and interesting shrink the same way.",
+  "line": "Every chair here is comfortable.",
+  "say_word": "[comfortable](/kˈʌmftəɹbəl/)",
+  "say_line": "[Every](/ˈɛvɹi/) chair here is [comfortable](/kˈʌmftəɹbəl/)."
+ },
+ {
+  "n": 27,
+  "name": "Thirteen or thirty",
+  "word": "thirteen, thirty",
+  "parts": [
+   {
+    "t": "ther",
+    "big": false
+   },
+   {
+    "t": "TEEN",
+    "big": true,
+    "gap": true
+   },
+   {
+    "t": "THER",
+    "big": true
+   },
+   {
+    "t": "dee",
+    "big": false
+   }
+  ],
+  "tip": "Stress the end of “thirteen” and say a clear T. Stress the start of “thirty” and use the soft T from day one.",
+  "line": "It’s thirty dollars, not thirteen.",
+  "say_word": "[thirteen](/θɜɹtˈin/), [thirty](/θˈɜɹTi/)",
+  "say_line": "It's [thirty](/θˈɜɹTi/) dollars, not [thirteen](/θɜɹtˈin/)."
+ },
+ {
+  "n": 28,
+  "name": "Gonna",
+  "word": "going to",
+  "parts": [
+   {
+    "t": "GUH",
+    "big": true
+   },
+   {
+    "t": "nuh",
+    "big": false
+   }
+  ],
+  "tip": "In relaxed speech, “going to” before a verb shrinks to “gonna”. Say it this way, but write it in full.",
+  "line": "I’m going to need a minute.",
+  "say_word": "[going to](/ɡˈʌnə/)",
+  "say_line": "I'm [going to](/ɡənə/) need a minute."
+ },
+ {
+  "n": 29,
+  "name": "Question tunes",
+  "word": "Are you ready?",
+  "parts": [
+   {
+    "t": "ar",
+    "big": false,
+    "gap": true
+   },
+   {
+    "t": "yuh",
+    "big": false,
+    "gap": true
+   },
+   {
+    "t": "REH",
+    "big": true
+   },
+   {
+    "t": "dee",
+    "big": false
+   }
+  ],
+  "tip": "For a yes or no question, let your voice climb at the end. For where, what and why, let it fall.",
+  "line": "Where are you going? Are you coming back?"
+ },
+ {
+  "n": 30,
+  "name": "All together",
+  "word": "better late than never",
+  "parts": [
+   {
+    "t": "BEH",
+    "big": true
+   },
+   {
+    "t": "der",
+    "big": false,
+    "gap": true
+   },
+   {
+    "t": "LAYT",
+    "big": true,
+    "gap": true
+   },
+   {
+    "t": "thun",
+    "big": false,
+    "gap": true
+   },
+   {
+    "t": "NEH",
+    "big": true
+   },
+   {
+    "t": "ver",
+    "big": false
+   }
+  ],
+  "tip": "Soft T, long A, a tiny “than”, and a V with your teeth on your lip. Put the weight on the big parts.",
+  "line": "I’d better go, or I’ll be late for work."
+ }
+]

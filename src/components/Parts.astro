@@ -1,0 +1,9 @@
+---
+const { parts } = Astro.props;
+const words = [[]];
+for (const p of parts) { words.at(-1).push(p); if (p.gap) words.push([]); }
+const said = words.map((w) => w.map((p) => p.t.toLowerCase()).join('-')).join(' ');
+const big = parts.filter((p) => p.big).map((p) => p.t.toLowerCase()).join(', ');
+---
+<p class="hush">Sounds like {said}. Stress: {big}.</p>
+<div class="parts" aria-hidden="true">{parts.map((p) => <span class:list={[p.big && 'big', p.gap && 'gap']}>{p.t}</span>)}</div>

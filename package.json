@@ -1,0 +1,22 @@
+{
+  "name": "minute-english",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "voice": "uv run scripts/voice.py",
+    "check-voice": "uv run scripts/check_voice.py",
+    "stills": "node scripts/stills.mjs",
+    "video": "uv run scripts/video.py",
+    "captions": "node scripts/captions.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/rethink-sans": "^5.3.1",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}

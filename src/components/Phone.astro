@@ -1,0 +1,19 @@
+---
+const { n, name } = Astro.props;
+---
+<div class="phone">
+<video src={`/media/${n}/video.mp4`} poster={`/media/${n}/poster.jpg`} preload="none" playsinline aria-label={`Day ${n}: ${name}, one minute video`}>
+<track kind="captions" src={`/media/${n}/captions.vtt`} srclang="en" label="English">
+</video>
+<button class="btn play" type="button">Play the minute</button>
+</div>
+<script>
+for (const el of document.querySelectorAll('.phone')) {
+  const v = el.querySelector('video'), b = el.querySelector('.play');
+  b.addEventListener('click', () => { 
+    v.controls = true; b.hidden = true; v.focus();
+    v.play().catch((e) => { if (e.name === 'AbortError') return; b.textContent = 'Didn’t load. Try again'; b.hidden = false; v.controls = false; v.load(); });
+  });
+  v.addEventListener('ended', () => { b.textContent = 'Play it again'; b.hidden = false; v.controls = false; });
+}
+</script>
