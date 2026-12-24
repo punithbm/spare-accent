@@ -3,14 +3,15 @@
 # dependencies = ["numpy","pillow","soundfile"]
 # ///
 """Cut each lesson into a 60 second vertical video.
-Writes studio/out/day-<nn>.mp4 (1080x1920, for Instagram and YouTube) and
-public/media/<n>/ (720p video, poster, captions and the clips the site plays).
-Usage: video.py [days...]"""
+Writes studio/out/<male|female>/day-<nn>.mp4 (1080x1920, for Instagram and YouTube) and
+public/media/<m|f>/<n>/ (720p video, poster, captions and the clips the site plays).
+Usage: VOICE=m|f video.py [days...]"""
 import json, os, subprocess, sys
 import numpy as np, soundfile as sf
 from PIL import Image, ImageDraw
 root=os.path.abspath(os.path.join(os.path.dirname(__file__),".."))
 L=json.load(open(f"{root}/src/data/lessons.json")); want=[int(a) for a in sys.argv[1:]]
+V=os.environ.get("VOICE","m"); OUT=f"{root}/studio/out/"+{"m":"male","f":"female"}[V]
 SR,FPS,W,H,T=24000,30,1080,1920,60
 X0,X1,Y0,Y1=80,960,1390,1510
 NAVY,YEL,RED,WHITE=(27,20,54),(255,194,26),(212,46,18),(255,255,255)
@@ -32,7 +33,7 @@ def track(base,color):
     im=Image.fromarray(base); m=(Y0+Y1)//2
     ImageDraw.Draw(im).rounded_rectangle([X0,m-14,X1,m+14],radius=14,fill=color); return np.array(im)
 def make(l):
-    n=l["n"]; v=f"{root}/studio/voice/{n}"; st=f"{root}/studio/stills/{n}"
+    n=l["n"]; v=f"{root}/studio/voice/{V}/{n}"; st=f"{root}/studio/stills/{n}"
     A={k:sf.read(f"{v}/{k}.wav",dtype="float32")[0] for k in("intro","word_slow","word","tip","turn","line_slow","line","end")}
     D=lambda k:len(A[k])/SR
     c=lambda k,s,w:(D(k),k,s,w)
@@ -58,8 +59,8 @@ def make(l):
         else:
             q=np.array([np.abs(z).max() for z in np.array_split(A[k],44)]); q=q/q.max()
             ready.append((bars(base,COL[m][0],q),bars(base,COL[m][1],q)))
-    os.makedirs(f"{root}/studio/out",exist_ok=True); pub=f"{root}/public/media/{n}"; os.makedirs(pub,exist_ok=True)
-    wav=f"{v}/mix.wav"; sf.write(wav,audio,SR); hd=f"{root}/studio/out/day-{n:02d}.mp4"
+    os.makedirs(OUT,exist_ok=True); pub=f"{root}/public/media/{V}/{n}"; os.makedirs(pub,exist_ok=True)
+    wav=f"{v}/mix.wav"; sf.write(wav,audio,SR); hd=f"{OUT}/day-{n:02d}.mp4"
     au=["-af","loudnorm=I=-15:TP=-1.5","-ar","48000","-c:a","aac","-b:a"]
     ff=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i",wav,
       "-filter_complex","[0:v]split[a][b];[b]scale=720:-2[c]",

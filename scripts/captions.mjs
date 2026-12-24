@@ -3,7 +3,7 @@ import fs from 'node:fs';
 const L = JSON.parse(fs.readFileSync(new URL('../src/data/lessons.json', import.meta.url), 'utf8'));
 const tags = '#AmericanEnglish #EnglishPronunciation #SpokenEnglish #LearnEnglish #IndianEnglish';
 const say = (l) => l.parts.map((p) => p.t + (p.gap ? ' ' : '')).join('');
-fs.writeFileSync(new URL('../studio/captions.md', import.meta.url), `# Captions, one per day\n\nVideos are in \`studio/out/\`. When you upload, turn on the AI-generated content label: the voice is synthetic.\n\n${L.map((l) => `## Day ${l.n}: \`day-${String(l.n).padStart(2, '0')}.mp4\`
+fs.writeFileSync(new URL('../studio/captions.md', import.meta.url), `# Captions, one per day\n\nVideos are in \`studio/out/male/\` and \`studio/out/female/\`. When you upload, turn on the AI-generated content label: the voice is synthetic.\n\n${L.map((l) => `## Day ${l.n}: \`day-${String(l.n).padStart(2, '0')}.mp4\`
 
 YouTube title:
 \`\`\`

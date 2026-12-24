@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Phone from '../components/Phone.astro';
+import Voice from '../components/Voice.astro';
 import Parts from '../components/Parts.astro';
 import lessons from '../data/lessons.json';
 const week = lessons.slice(0, 7);
@@ -12,7 +13,7 @@ const week = lessons.slice(0, 7);
 <p class="lead">A free daily video for Indian English speakers. One sound, one word, one sentence to say out loud.</p>
 <div class="row"><a class="btn" href="/today" data-start>Start day 1</a><a class="btn line" href="#week">Try the first week</a></div>
 </div>
-<div class="side"><Phone n={1} name={lessons[0].name} /></div>
+<div class="side"><Phone n={1} name={lessons[0].name} /><Voice /></div>
 </section>
 
 <section id="week" class="navy">
@@ -27,7 +28,7 @@ const week = lessons.slice(0, 7);
 <div><div class="plain">{l.word}</div><Parts parts={l.parts} /></div>
 <p class="tip">{l.tip}</p>
 <div class="say"><b>Say it out loud</b><p>“{l.line}”</p></div>
-<div class="row"><button class="btn" type="button" data-play={`/media/${l.n}/word.m4a`}>Hear the word</button><button class="btn line" type="button" data-play={`/media/${l.n}/line.m4a`}>Hear the sentence</button><a class="more" href={`/day/${l.n}`}>Practise day {l.n}</a></div>
+<div class="row"><button class="btn" type="button" data-play={`/media/m/${l.n}/word.m4a`}>Hear the word</button><button class="btn line" type="button" data-play={`/media/m/${l.n}/line.m4a`}>Hear the sentence</button><a class="more" href={`/day/${l.n}`}>Practise day {l.n}</a></div>
 </div>))}
 </div>
 </div>

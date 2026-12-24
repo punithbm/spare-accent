@@ -15,7 +15,10 @@ ok('picker switches card', await p.$eval('[data-card="6"]', (e) => !e.hidden) &&
 await p.click('.play'); ok('hero video plays', await until(() => document.querySelector('video').currentTime > 0.3));
 await p.click('[data-card="6"] [data-play]'); ok('a clip pauses the video', await until(() => document.querySelector('video').paused));
 ok('google reminder repeats daily', (await p.$eval('[data-gcal]', (a) => a.href)).includes('FREQ%3DDAILY'));
-await go('/today'); await until(() => location.pathname === '/day/1'); ok('/today opens day 1', new URL(p.url()).pathname === '/day/1');
+ok('male voice by default', await p.$eval('video', (v) => v.src.includes('/media/m/')));
+await p.click('[data-voice="f"]'); ok('voice switch changes the video', await p.$eval('video', (v) => v.src.includes('/media/f/') && v.poster.includes('/media/f/') && v.querySelector('track').src.includes('/media/f/')));
+await go('/day/9'); ok('voice choice is kept', await p.$eval('video', (v) => v.src.includes('/media/f/')) && await p.$eval('[data-voice="f"]', (b) => b.getAttribute('aria-pressed') === 'true'));
+await p.click('[data-voice="m"]'); await go('/today'); await until(() => location.pathname === '/day/1'); ok('/today opens day 1', new URL(p.url()).pathname === '/day/1');
 await p.click('[data-rec]'); ok('recording starts', await until(() => document.querySelector('[data-rec]').textContent === 'Stop'));
 await new Promise((r) => setTimeout(r, 1200)); await p.click('[data-rec]');
 ok('recording is ready', await until(() => !document.querySelector('[data-both]').disabled));
@@ -27,7 +30,7 @@ ok('starting the video cancels the comparison', await p.evaluate(() => !document
 await p.click('[data-done]'); ok('day is marked done', (await text('[data-done]')) === 'Day 1 is done');
 await go('/lessons'); ok('list shows progress', (await text('[data-count]')) === '1 of 30 done.');
 await go('/today'); await until(() => location.pathname === '/day/2'); ok('/today moves to day 2', new URL(p.url()).pathname === '/day/2');
-const files = await p.evaluate(async () => { const miss = []; for (let n = 1; n <= 30; n++) for (const f of ['video.mp4', 'poster.jpg', 'captions.vtt', 'word.m4a', 'word_slow.m4a', 'line.m4a', 'line_slow.m4a']) { const r = await fetch(`/media/${n}/${f}`, { method: 'HEAD' }); if (!r.ok || /html/.test(r.headers.get('content-type'))) miss.push(`${n}/${f}`); } return miss; });
+const files = await p.evaluate(async () => { const miss = []; for (const v of ['m', 'f']) for (let n = 1; n <= 30; n++) for (const f of ['video.mp4', 'poster.jpg', 'captions.vtt', 'word.m4a', 'word_slow.m4a', 'line.m4a', 'line_slow.m4a']) { const r = await fetch(`/media/${v}/${n}/${f}`, { method: 'HEAD' }); if (!r.ok || /html/.test(r.headers.get('content-type'))) miss.push(`${v}/${n}/${f}`); } return miss; });
 ok(`all media served ${files.slice(0, 5)}`, !files.length);
 for (const w of [320, 390, 768, 1280]) { await p.setViewport({ width: w, height: 844 });
   for (const u of ['/', '/lessons', '/day/3', '/day/7', '/day/24']) { await go(u);

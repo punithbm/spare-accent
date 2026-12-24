@@ -27,7 +27,11 @@
    }
   ],
   "tip": "Always finish the R. Pull your tongue back without letting it touch the roof of your mouth, and hold the sound.",
-  "line": "Park the car near the door."
+  "line": "Park the car near the door.",
+  "male_word": [
+   "car,",
+   1.0
+  ]
  },
  {
   "n": 3,
@@ -172,11 +176,15 @@
  {
   "n": 9,
   "name": "The wide A",
-  "word": "class",
+  "word": "answer",
   "parts": [
    {
-    "t": "KLASS",
+    "t": "AN",
     "big": true
+   },
+   {
+    "t": "ser",
+    "big": false
    }
   ],
   "tip": "Drop your jaw and spread your lips, as in “cat”. Americans use this same sound in class, ask, last and half.",
@@ -471,6 +479,10 @@
   "tip": "When two nouns make one thing, you usually stress the first and let the second drop. Phone number and bus stop work the same way.",
   "line": "My credit card is in my backpack.",
   "say_word": "[credit](/kɹˈɛdət/) [card](/kˌɑɹd/)",
+  "male_word": [
+   "[credit](/kɹˈɛdət/) [card](/kˌɑɹd/),",
+   1.0
+  ],
   "say_line": "My [credit](/kɹˈɛdət/) [card](/kˌɑɹd/) is in my backpack."
  },
  {

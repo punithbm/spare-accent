@@ -1,6 +1,6 @@
 # Captions, one per day
 
-Videos are in `studio/out/`. When you upload, turn on the AI-generated content label: the voice is synthetic.
+Videos are in `studio/out/male/` and `studio/out/female/`. When you upload, turn on the AI-generated content label: the voice is synthetic.
 
 ## Day 1: `day-01.mp4`
 
@@ -174,13 +174,13 @@ Your accent isn’t a mistake. This is an extra style you can switch on.
 
 YouTube title:
 ```
-How Americans say “class” | Day 9 of 30
+How Americans say “answer” | Day 9 of 30
 ```
 Caption:
 ```
 Day 9: The wide A
 
-class = KLASS
+answer = ANser
 
 Drop your jaw and spread your lips, as in “cat”. Americans use this same sound in class, ask, last and half.
 

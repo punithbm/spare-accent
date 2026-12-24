@@ -7,4 +7,6 @@ export default defineConfig({
   site: `https://${host}`,
   trailingSlash: 'never',
   build: { format: 'file' },
+  // Keep scripts in files, so the CSP can refuse inline ones.
+  vite: { build: { assetsInlineLimit: 0 } },
 });

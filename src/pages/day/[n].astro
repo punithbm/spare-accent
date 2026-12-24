@@ -1,16 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Phone from '../../components/Phone.astro';
+import Voice from '../../components/Voice.astro';
 import Parts from '../../components/Parts.astro';
 import lessons from '../../data/lessons.json';
 export function getStaticPaths() { return lessons.map((l) => ({ params: { n: String(l.n) }, props: { l } })); }
 const { l } = Astro.props;
 const prev = lessons[l.n - 2], next = lessons[l.n];
-const m = `/media/${l.n}`;
+const m = `/media/m/${l.n}`;
 ---
 <Base title={`Day ${l.n}: ${l.name} | Minute English`} description={`How to say “${l.word}” in American English. ${l.tip}`}>
 <section class="wrap lesson">
-<div class="side"><Phone n={l.n} name={l.name} /></div>
+<div class="side"><Phone n={l.n} name={l.name} /><Voice /></div>
 <article>
 <p class="day">Day {l.n} of {lessons.length}</p>
 <h1>{l.name}</h1>

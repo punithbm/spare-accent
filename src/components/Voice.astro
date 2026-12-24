@@ -1,0 +1,16 @@
+<div class="voice" role="group" aria-label="Voice">
+<button type="button" data-voice="m" aria-pressed="true">Male voice</button><button type="button" data-voice="f" aria-pressed="false">Female voice</button>
+</div>
+<script>
+import { voice, choose } from '../scripts/voice.js';
+import { stop } from '../scripts/clips.js';
+const bs = [...document.querySelectorAll('[data-voice]')];
+const paint = () => bs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.voice === voice())));
+for (const b of bs) b.addEventListener('click', () => { stop(); choose(b.dataset.voice); paint(); });
+paint();
+</script>
+<style>
+.voice { display: flex; width: 310px; max-width: 100%; margin: 16px auto 0; border: 2px solid var(--ink); border-radius: 999px; padding: 3px }
+button { flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: none; font-weight: 700 }
+button[aria-pressed=true] { background: var(--ink); color: #fff }
+</style>

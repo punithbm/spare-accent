@@ -11,9 +11,11 @@ python3 scripts/lessons.py      # lessons.json
 pnpm voice 5                    # speak it (Kokoro, runs locally, free)
 pnpm check-voice 5              # Whisper listens back and lists mismatches
 pnpm stills 5                   # caption cards
-pnpm video 5                    # studio/out/day-05.mp4 and public/media/5/
+pnpm video 5                    # studio/out/male/day-05.mp4 and public/media/m/5/
 pnpm captions                   # studio/captions.md
 ```
+
+Commands make the male voice. Put `VOICE=f` in front of the voice, check-voice and video commands for the female one, and run both when a lesson changes.
 
 Listen to every clip before posting. Whisper catches wrong words, not a slightly wrong vowel. To correct a pronunciation, set `say_word` or `say_line` with phonemes, as day 16 does.
 
