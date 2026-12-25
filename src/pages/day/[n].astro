@@ -4,9 +4,11 @@ import Phone from '../../components/Phone.astro';
 import Voice from '../../components/Voice.astro';
 import Parts from '../../components/Parts.astro';
 import lessons from '../../data/lessons.json';
+import topics from '../../data/speaking.json';
 export function getStaticPaths() { return lessons.map((l) => ({ params: { n: String(l.n) }, props: { l } })); }
 const { l } = Astro.props;
 const prev = lessons[l.n - 2], next = lessons[l.n];
+const topic = topics.find((t) => t.items.some((s) => s.id === l.n)), sentence = topic.items.find((s) => s.id === l.n);
 const m = `/media/m/${l.n}`;
 ---
 <Base title={`Day ${l.n}: ${l.name} | Spare Accent`} description={`How to say “${l.word}” in American English. ${l.tip}`}>
@@ -33,6 +35,10 @@ const m = `/media/m/${l.n}`;
 </div>
 <p class="note" role="status" data-note>Recordings stay in this tab and disappear when you close it.</p>
 </div>
+</section>
+<section class="wrap extra">
+<div><h2>Today’s sentence</h2><p class="plain">{topic.ask}</p><p class="ask">{sentence.wrong}</p></div>
+<div class="row"><a class="btn" href={`/speaking#s${l.n}`}>Say it better</a><a class="btn line" href="/conversations">Practise a conversation</a></div>
 </section>
 <section class="white">
 <div class="wrap finish">
@@ -68,5 +74,6 @@ s.addEventListener('click', async () => {
 .card { background: #fff; border-radius: 28px; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 24px } .tip { font-size: 19px; max-width: 34em }
 .sub { margin: 8px 0 32px; color: var(--haze) } .grid { display: grid; gap: 28px 40px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) }
 h3 { margin: 0 0 12px; font-size: 22px } .note { margin-top: 28px; color: var(--haze) }
+.extra { padding-block: 48px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: center; justify-content: space-between } .extra .plain { margin-top: 16px; font-size: 18px; color: var(--ink) } .ask { font-size: 26px; font-weight: 700; line-height: 1.25 }
 .finish { padding-block: 40px; display: flex; flex-wrap: wrap; gap: 12px } .finish nav { flex: 1 1 300px; justify-content: flex-end } .finish nav a { text-decoration: underline }
 </style>

@@ -1,0 +1,32 @@
+[
+{"id":1,"name":"Job interview","tip":"Keep answers to one or two sentences, then stop. A short pause sounds confident.","lines":[
+["Thanks for coming in. Tell me a little about yourself.","Sure. I’m a software engineer, and I’ve worked in payments for five years."],
+["What are you most proud of?","I managed a small team that cut our loading time in half."],
+["Why do you want to leave your current job?","I’ve learned a lot there, but I’m ready for something bigger."],
+["Do you have any questions for me?","Yes. What does a typical week look like on this team?"]]},
+{"id":2,"name":"Team call","tip":"Say what’s done, what’s next and what’s stuck. “Could you follow up on that?” is a polite way to ask for help.","lines":[
+["Good morning. Do you want to go first?","Sure. Yesterday I finished the login page."],
+["Great. What are you working on today?","I’m fixing a bug in the checkout. It should be done by noon."],
+["Is anything blocking you?","Yes, I’m still waiting for the new designs. Could you follow up on that?"],
+["I’ll ask them right after this call.","Thanks. That’s all from me."]]},
+{"id":3,"name":"Small talk","tip":"Answer, add one detail, then ask something back. That keeps the conversation going.","lines":[
+["Hey, how was your weekend?","Pretty good, thanks. I caught up with some old friends. How about yours?"],
+["Not bad. We went hiking on Saturday.","That sounds fun. Where did you go?"],
+["Just a trail near the lake. You should come next time.","I’d love to. Let me know when you’re going."],
+["Sounds good. Anyway, I have to run.","No problem. Have a good one!"]]},
+{"id":4,"name":"At a coffee shop","tip":"“Can I get” is the usual way to order. “To go” means you’re taking it with you.","lines":[
+["Hi, what can I get for you?","Hi, can I get a medium latte and a blueberry muffin, please?"],
+["Sure. Is that for here, or to go?","To go, please."],
+["Anything else?","No, that’s it. Thank you."],
+["Can I get a name for the order?","It’s Anita."]]},
+{"id":5,"name":"On the phone","tip":"“Sorry, I didn’t catch that” is a natural way to ask someone to repeat. Nobody minds.","lines":[
+["Thanks for calling. How can I help you?","Hi, I’m calling about a charge on my last bill."],
+["Okay. Can you give me your account number?","Sure. Give me a second to find it."],
+["Thanks. That charge is a late fee.","Sorry, I didn’t catch that. Could you say it again, a little slower?"],
+["Of course. It’s a fee for paying late.","Got it. Is there any way to remove it?"]]},
+{"id":6,"name":"Disagreeing politely","tip":"Show you understood first: “I see your point, but”. Then give a reason and offer another option.","lines":[
+["I think we should launch on Friday.","I see your point, but I’m a little worried about the timing."],
+["What’s the problem with Friday?","If something breaks, nobody will be here to fix it over the weekend."],
+["That’s fair. What do you suggest?","How about Monday morning? That gives us more time to test."],
+["Monday works for me. Can you tell the team?","Sure, I’ll send them a note today."]]}
+]

@@ -81,7 +81,7 @@
     "id": 12,
     "wrong": "I am going to the gym every day.",
     "right": "I go to the gym every day.",
-    "why": "For a regular habit, use the plain verb. ING is for now, or for a plan."
+    "why": "For a regular habit, use the plain verb. ING is for now, for a plan, or for something temporary."
    }
   ]
  },
@@ -106,13 +106,13 @@
     "id": 15,
     "wrong": "I ordered for a pizza.",
     "right": "I ordered a pizza.",
-    "why": "You order a thing directly. Use “for” only for the person: I ordered a pizza for Sam."
+    "why": "You order a thing directly. No “for” is needed before it."
    },
    {
     "id": 16,
-    "wrong": "He is good in math.",
-    "right": "He’s good at math.",
-    "why": "Use “at” for skills: good at math, bad at names. Americans say math, without the S."
+    "wrong": "He is good in tennis.",
+    "right": "He’s good at tennis.",
+    "why": "Use “at” for skills: good at cooking, bad at names. For a school subject, “good in math” is fine too."
    },
    {
     "id": 17,
@@ -124,7 +124,7 @@
     "id": 18,
     "wrong": "I am engineer.",
     "right": "I’m an engineer.",
-    "why": "Put “a” or “an” before a job. Use “an” before a vowel sound."
+    "why": "Put “a” or “an” before an ordinary job like engineer or teacher. Use “an” before a vowel sound."
    }
   ]
  },

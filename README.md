@@ -19,9 +19,9 @@ Commands make the male voice. Put `VOICE=f` in front of the voice, check-voice a
 
 Listen to every clip before posting. Whisper catches wrong words, not a slightly wrong vowel. To correct a pronunciation, set `say_word` or `say_line` with phonemes, as day 16 does.
 
-## Change the speaking page
+## Change the speaking and conversation pages
 
-Edit `src/data/speaking.json`, then for sentence 4 run `uv run scripts/speaking.py 4` with `VOICE=m` and again with `VOICE=f`. `pnpm check-voice speaking` listens back.
+Edit `src/data/speaking.json`, then for sentence 4 run `uv run scripts/speaking.py speaking 4` with `VOICE=m` and again with `VOICE=f`. `pnpm check-voice speaking` listens back. Conversations work the same way with `src/data/talk.json` and `talk` in place of `speaking`.
 
 ## Post
 

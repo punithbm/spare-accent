@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Voice from '../components/Voice.astro';
+import talks from '../data/talk.json';
+---
+<Base title="Practise real conversations | Spare Accent" description="Six short role-plays for spoken English: an interview, a team call, small talk, a coffee shop, a phone call and polite disagreement.">
+<section class="wrap head">
+<div><h1>Practise a real conversation</h1>
+<p class="lead">Listen once. Then play your part: the other person speaks, and the site waits while you answer out loud.</p></div>
+<Voice />
+</section>
+<section class="navy">
+<div class="wrap board">
+<div class="topics" role="group" aria-label="Situations">{talks.map((t, i) => <button type="button" data-pick={t.id} aria-pressed={i === 0 ? 'true' : 'false'}>{t.name}</button>)}</div>
+<div class="card" data-card>
+<div class="ctl"><div class="row"><button class="btn" type="button" data-run="listen">Listen</button><button class="btn" type="button" data-run="mine">Play my part</button><button class="btn line" type="button" data-halt hidden>Stop</button></div>
+<p class="small" role="status" data-say>Press any line to hear it.</p>
+</div>
+<label><input type="checkbox" data-hide> Hide my lines, so I answer from memory</label>
+{talks.map((t, i) => <div data-talk={t.id} hidden={i !== 0}>
+<p class="tip">{t.tip}</p>
+<ol>{t.lines.map(([a, b], n) => <Fragment><li class="them"><b>Them</b><button type="button" data-play={`/media/m/talk/${t.id}-${n + 1}a.m4a`}>{a}</button></li><li class="me"><b>You</b><button type="button" data-play={`/media/m/talk/${t.id}-${n + 1}b.m4a`}><span>{b}</span></button></li></Fragment>)}</ol>
+</div>)}
+</div>
+</div>
+</section>
+</Base>
+<script>
+import { play, stop } from '../scripts/clips.js';
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const say = $('[data-say]'), halt = $('[data-halt]'), runs = $$('[data-run]'), hint = say.textContent;
+let turn = 0, timer, wake;
+// Any other press ends the run that is going on, including while it waits for the learner.
+function end(text = hint) {
+  turn++; clearTimeout(timer); wake?.(); wake = null; stop();
+  $$('.on').forEach((e) => e.classList.remove('on')); halt.hidden = true; runs.forEach((b) => { b.hidden = false; }); say.textContent = text;
+}
+const wait = (ms) => new Promise((ok) => { wake = ok; timer = setTimeout(ok, ms); });
+async function run(mine) {
+  end(); const now = turn;
+  runs.forEach((b) => { b.hidden = true; }); halt.hidden = false; halt.focus({ preventScroll: true });
+  for (const li of $$('[data-talk]:not([hidden]) li')) {
+    const b = li.querySelector('button'), me = li.classList.contains('me');
+    $$('.on').forEach((e) => e.classList.remove('on')); li.classList.add('on'); li.scrollIntoView({ block: 'nearest' });
+    say.textContent = me && mine ? 'Your turn. Say your line.' : 'Listen.';
+    if (me && mine) await wait(1500 + 480 * b.textContent.trim().split(/\s+/).length);
+    else { const heard = await play(b.dataset.play); if (now !== turn) return; if (!heard) { end('The sound didn’t load. Try once more.'); return; } await wait(350); }
+    if (now !== turn) return;
+  }
+  end(mine ? 'Done. Go again with your lines hidden.' : 'Now press “Play my part”.');
+  $('[data-run="mine"]').focus({ preventScroll: true });
+}
+runs.forEach((b) => b.addEventListener('click', () => run(b.dataset.run === 'mine')));
+halt.addEventListener('click', () => { end(); runs[1].focus({ preventScroll: true }); });
+// Capture, so the run is over before the pressed line starts to play.
+$$('li button, [data-voice]').forEach((b) => b.addEventListener('click', () => end(), { capture: true }));
+$$('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+  end(); $$('[data-pick]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  $$('[data-talk]').forEach((t) => { t.hidden = t.dataset.talk !== b.dataset.pick; }); $('[data-card]').scrollIntoView({ block: 'nearest' });
+}));
+const hide = $('[data-hide]'), paint = () => {
+  $('[data-card]').classList.toggle('memory', hide.checked);
+  // The blur is only visual, so screen readers get a label without the answer.
+  $$('.me button').forEach((b) => (hide.checked ? b.setAttribute('aria-label', 'Hidden. Press to hear your line') : b.removeAttribute('aria-label')));
+};
+hide.addEventListener('change', paint); paint();
+</script>
+<style>
+.card { gap: 20px } label { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 600; cursor: pointer } input { width: 22px; height: 22px; flex: none; accent-color: var(--ink) }
+.tip { margin: 0 0 20px } ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px }
+li { scroll-margin: 130px 0 24px; align-self: flex-start; max-width: 88%; display: flex; flex-direction: column } li b { font-size: 14px; font-weight: 600; color: var(--grey); margin: 0 16px 2px } .me:is(li) { align-self: flex-end; align-items: flex-end }
+li button { border: 0; border-radius: 20px; padding: 12px 18px; min-height: 48px; text-align: left; font-size: 18px; font-weight: 600; line-height: 1.35; background: var(--mist) } .me button { background: var(--sun) }
+.on button { box-shadow: 0 0 0 3px var(--red) } .memory .me button span { filter: blur(7px) } .ctl { position: sticky; top: 0; background: #fff; padding: 12px 0; margin-top: -12px } .ctl .small { margin-top: 8px; min-height: 1.5em; font-weight: 600 }
+</style>
