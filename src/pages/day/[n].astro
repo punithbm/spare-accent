@@ -44,43 +44,10 @@ const m = `/media/m/${l.n}`;
 </Base>
 <script>
 import { done, set } from '../../scripts/progress.js';
-import { play, stop } from '../../scripts/clips.js';
+import { lab } from '../../scripts/lab.js';
 const $ = (s) => document.querySelector(s);
-const lab = $('[data-lab]'), rec = $('[data-rec]'), both = $('[data-both]'), mine = $('[data-mine]'), note = $('[data-note]');
-let mr = null, url = null, busy = false, timer;
-const LIMIT = 10;
-const finish = () => { if (mr?.state === 'recording') mr.stop(); };
-rec.addEventListener('click', async () => {
-  if (mr?.state === 'recording') return finish();
-  if (busy) return;
-  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { note.textContent = 'This browser can’t record. Open the page in Chrome or Safari.'; return; }
-  busy = true; stop(); document.querySelectorAll('video').forEach((v) => v.pause());
-  let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-  catch (e) {
-    note.textContent = e.name === 'NotFoundError' ? 'No microphone was found on this device.' : 'The microphone is blocked. Allow it for this site in your browser settings, then press Record again.';
-    busy = false; return;
-  }
-  try {
-    const parts = [];
-    mr = new MediaRecorder(stream);
-    mr.ondataavailable = (e) => e.data.size && parts.push(e.data);
-    mr.onstop = () => {
-      clearTimeout(timer); stream.getTracks().forEach((t) => t.stop()); rec.textContent = 'Record again';
-      if (!parts.length) { note.textContent = 'Nothing was recorded. Try once more.'; return; }
-      if (url) URL.revokeObjectURL(url);
-      url = URL.createObjectURL(new Blob(parts, { type: mr.mimeType }));
-      both.disabled = mine.disabled = false;
-      note.textContent = 'Got it. Play both and listen for the big syllables.';
-    };
-    mr.start(); rec.textContent = 'Stop'; note.textContent = `Recording. Say the sentence, then press Stop. It stops by itself after ${LIMIT} seconds.`;
-    timer = setTimeout(finish, LIMIT * 1000);
-  } catch { stream.getTracks().forEach((t) => t.stop()); note.textContent = 'Recording didn’t start. Try once more.'; }
-  busy = false;
-});
-for (const b of document.querySelectorAll('[data-play], [data-both], [data-mine], .play')) b.addEventListener('click', finish);
-mine.addEventListener('click', () => play(url));
-both.addEventListener('click', async () => { if (await play(lab.dataset.line)) play(url); });
+const root = $('[data-lab]');
+lab(root, () => root.dataset.line, 'Got it. Play both and listen for the big syllables.');
 
 const d = $('[data-done]'), n = Number(d.dataset.done);
 const paint = () => { const on = done().includes(n); d.setAttribute('aria-pressed', String(on)); d.textContent = on ? `Day ${n} is done` : `Mark day ${n} done`; };

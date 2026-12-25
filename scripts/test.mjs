@@ -30,10 +30,19 @@ ok('starting the video cancels the comparison', await p.evaluate(() => !document
 await p.click('[data-done]'); ok('day is marked done', (await text('[data-done]')) === 'Day 1 is done');
 await go('/lessons'); ok('list shows progress', (await text('[data-count]')) === '1 of 30 done.');
 await go('/today'); await until(() => location.pathname === '/day/2'); ok('/today moves to day 2', new URL(p.url()).pathname === '/day/2');
+await go('/speaking'); ok('speaking hides the answer first', await p.$eval('[data-answer]', (e) => e.hidden));
+await p.click('[data-check]'); ok('check shows the answer', (await text('[data-right]')) === 'Did you go there?' && await p.$eval('[data-ask]', (e) => e.hidden));
+await p.click('[data-rec]'); await until(() => document.querySelector('[data-rec]').textContent === 'Stop'); await new Promise((r) => setTimeout(r, 1000)); await p.click('[data-rec]');
+ok('speaking recording is ready', await until(() => !document.querySelector('[data-both]').disabled));
+await p.click('[data-next]'); ok('next sentence drops the recording', (await text('[data-wrong]')) === 'I didn’t saw him.' && await p.$eval('[data-both]', (e) => e.disabled) && await p.$eval('[data-answer]', (e) => e.hidden));
+await p.click('[data-topic="4"]'); ok('phrases are not called mistakes', (await text('[data-label]')) === 'Say this to an American');
+await go('/speaking'); ok('speaking progress is kept', (await text('[data-topic="0"] small')) === '1 of 6' && (await text('[data-wrong]')) === 'I didn’t saw him.');
+const talk = await p.evaluate(async () => { const miss = []; for (const v of ['m', 'f']) for (let n = 1; n <= 30; n++) for (const f of [`${n}.m4a`, `${n}_slow.m4a`]) { const r = await fetch(`/media/${v}/speaking/${f}`, { method: 'HEAD' }); if (!r.ok || /html/.test(r.headers.get('content-type'))) miss.push(`${v}/${f}`); } return miss; });
+ok(`all speaking clips served ${talk.slice(0, 5)}`, !talk.length);
 const files = await p.evaluate(async () => { const miss = []; for (const v of ['m', 'f']) for (let n = 1; n <= 30; n++) for (const f of ['video.mp4', 'poster.jpg', 'captions.vtt', 'word.m4a', 'word_slow.m4a', 'line.m4a', 'line_slow.m4a']) { const r = await fetch(`/media/${v}/${n}/${f}`, { method: 'HEAD' }); if (!r.ok || /html/.test(r.headers.get('content-type'))) miss.push(`${v}/${n}/${f}`); } return miss; });
 ok(`all media served ${files.slice(0, 5)}`, !files.length);
 for (const w of [320, 390, 768, 1280]) { await p.setViewport({ width: w, height: 844 });
-  for (const u of ['/', '/lessons', '/day/3', '/day/7', '/day/24']) { await go(u);
+  for (const u of ['/', '/lessons', '/speaking', '/day/3', '/day/7', '/day/24']) { await go(u);
     const o = await p.evaluate(() => [...document.querySelectorAll('main *, footer *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1).length); if (o) ok(`no overflow ${u} at ${w}`, false);
     if (shots && (w === 390 || w === 1280) && u !== '/day/3' && u !== '/day/7') await p.screenshot({ path: `${shots}/${w}${u.replace(/\//g, '_')}.png`, fullPage: true }); } }
 ok(`no page errors ${errors.slice(0, 3)}`, !errors.length);

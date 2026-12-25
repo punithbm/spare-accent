@@ -1,0 +1,217 @@
+[
+ {
+  "name": "Past tense and questions",
+  "ask": "Fix the sentence",
+  "kind": "fix",
+  "items": [
+   {
+    "id": 1,
+    "wrong": "Did you went there?",
+    "right": "Did you go there?",
+    "why": "“Did” already shows the past, so the verb stays plain: did go, did see, did eat."
+   },
+   {
+    "id": 2,
+    "wrong": "I didn’t saw him.",
+    "right": "I didn’t see him.",
+    "why": "The same rule works with “didn’t”. Say didn’t see, didn’t go, didn’t know."
+   },
+   {
+    "id": 3,
+    "wrong": "I have seen him yesterday.",
+    "right": "I saw him yesterday.",
+    "why": "With a finished time like yesterday or last week, use the simple past."
+   },
+   {
+    "id": 4,
+    "wrong": "I am working here since three years.",
+    "right": "I’ve worked here for three years.",
+    "why": "For something that started in the past and still continues, use “have”. Use “for” with a length of time and “since” with a starting point."
+   },
+   {
+    "id": 5,
+    "wrong": "What you are doing this weekend?",
+    "right": "What are you doing this weekend?",
+    "why": "In a direct question, “are” comes before “you”."
+   },
+   {
+    "id": 6,
+    "wrong": "Can you tell me where is the station?",
+    "right": "Can you tell me where the station is?",
+    "why": "When a question sits inside another sentence, go back to normal order: the station is."
+   }
+  ]
+ },
+ {
+  "name": "The extra ING",
+  "ask": "Fix the sentence",
+  "kind": "fix",
+  "items": [
+   {
+    "id": 7,
+    "wrong": "I am having two brothers.",
+    "right": "I have two brothers.",
+    "why": "Use plain “have” for family and things you own. “I’m having lunch” is fine, because that is an action."
+   },
+   {
+    "id": 8,
+    "wrong": "I am not understanding this.",
+    "right": "I don’t understand this.",
+    "why": "Understand, know, want and need describe a state, so they rarely take ING."
+   },
+   {
+    "id": 9,
+    "wrong": "She is knowing the answer.",
+    "right": "She knows the answer.",
+    "why": "“Know” is a state, not an action in progress. Remember the S after she, he and it."
+   },
+   {
+    "id": 10,
+    "wrong": "Are you wanting some coffee?",
+    "right": "Do you want some coffee?",
+    "why": "For an everyday offer, use “do you want”. “Would you like” is a little more polite."
+   },
+   {
+    "id": 11,
+    "wrong": "I am thinking it’s a good idea.",
+    "right": "I think it’s a good idea.",
+    "why": "For an opinion, say “I think”. Keep “I’m thinking” for when you are still working something out."
+   },
+   {
+    "id": 12,
+    "wrong": "I am going to the gym every day.",
+    "right": "I go to the gym every day.",
+    "why": "For a regular habit, use the plain verb. ING is for now, or for a plan."
+   }
+  ]
+ },
+ {
+  "name": "Small words",
+  "ask": "Fix the sentence",
+  "kind": "fix",
+  "items": [
+   {
+    "id": 13,
+    "wrong": "Let’s discuss about the plan.",
+    "right": "Let’s discuss the plan.",
+    "why": "“Discuss” needs no “about”. You can also say “let’s talk about the plan”."
+   },
+   {
+    "id": 14,
+    "wrong": "She is married with a doctor.",
+    "right": "She’s married to a doctor.",
+    "why": "The pair is “married to”. Engaged works the same way."
+   },
+   {
+    "id": 15,
+    "wrong": "I ordered for a pizza.",
+    "right": "I ordered a pizza.",
+    "why": "You order a thing directly. Use “for” only for the person: I ordered a pizza for Sam."
+   },
+   {
+    "id": 16,
+    "wrong": "He is good in math.",
+    "right": "He’s good at math.",
+    "why": "Use “at” for skills: good at math, bad at names. Americans say math, without the S."
+   },
+   {
+    "id": 17,
+    "wrong": "I reached to the office late.",
+    "right": "I got to the office late.",
+    "why": "“Reach” takes no “to”. In everyday American speech, “got to” is more common."
+   },
+   {
+    "id": 18,
+    "wrong": "I am engineer.",
+    "right": "I’m an engineer.",
+    "why": "Put “a” or “an” before a job. Use “an” before a vowel sound."
+   }
+  ]
+ },
+ {
+  "name": "One or many",
+  "ask": "Fix the sentence",
+  "kind": "fix",
+  "items": [
+   {
+    "id": 19,
+    "wrong": "One of my friend lives here.",
+    "right": "One of my friends lives here.",
+    "why": "It is one out of many, so “friends” needs an S. The verb matches “one”: lives."
+   },
+   {
+    "id": 20,
+    "wrong": "I need some informations.",
+    "right": "I need some information.",
+    "why": "Information has no plural. Advice, furniture, luggage and equipment work the same way."
+   },
+   {
+    "id": 21,
+    "wrong": "He don’t like spicy food.",
+    "right": "He doesn’t like spicy food.",
+    "why": "Use “doesn’t” with he, she and it. The verb after it has no S."
+   },
+   {
+    "id": 22,
+    "wrong": "There is many people here.",
+    "right": "There are a lot of people here.",
+    "why": "“People” is plural, so say “there are”. In speech, “a lot of” sounds more natural than “many”."
+   },
+   {
+    "id": 23,
+    "wrong": "This one is more better.",
+    "right": "This one is better.",
+    "why": "“Better” already means “more good”. To make it stronger, say “much better”."
+   },
+   {
+    "id": 24,
+    "wrong": "Myself Anita.",
+    "right": "Hi, I’m Anita.",
+    "why": "Introduce yourself with “I’m”. Keep “myself” for sentences like “I made it myself”."
+   }
+  ]
+ },
+ {
+  "name": "Indian phrases, American version",
+  "ask": "Say this to an American",
+  "kind": "swap",
+  "items": [
+   {
+    "id": 25,
+    "wrong": "Can we prepone the meeting?",
+    "right": "Can we move the meeting up?",
+    "why": "“Prepone” is a useful Indian English word, but most Americans don’t know it. “Move up” means make it earlier."
+   },
+   {
+    "id": 26,
+    "wrong": "I’m out of station this week.",
+    "right": "I’m out of town this week.",
+    "why": "“Out of station” is normal in India. Americans say “out of town”."
+   },
+   {
+    "id": 27,
+    "wrong": "Please do the needful.",
+    "right": "Could you take care of this for me?",
+    "why": "“Do the needful” sounds unfamiliar in the US. It also helps to say exactly what you need."
+   },
+   {
+    "id": 28,
+    "wrong": "I passed out of college in May.",
+    "right": "I graduated from college in May.",
+    "why": "To an American, “passed out” means fainted. Say “graduated from”."
+   },
+   {
+    "id": 29,
+    "wrong": "What is your good name?",
+    "right": "What’s your name?",
+    "why": "“Good name” comes from a polite Hindi phrase. In the US, the plain question is polite when you say it warmly."
+   },
+   {
+    "id": 30,
+    "wrong": "I have a doubt.",
+    "right": "I have a question.",
+    "why": "In the US, a doubt means you are not sure something is true. When you want to ask something, say “question”."
+   }
+  ]
+ }
+]

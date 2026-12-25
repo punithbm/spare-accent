@@ -6,7 +6,7 @@ a { color: inherit } a:hover { color: var(--red) }
 button { font: inherit; color: inherit; cursor: pointer }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px }
 .navy :focus-visible, .btn:focus-visible { outline-color: var(--sun) } footer .btn:focus-visible, .hero .btn:focus-visible, .white .btn:focus-visible, .card .btn:focus-visible, .phone .btn:focus-visible { outline-color: var(--red) }
-h1, h2 { margin: 0; line-height: 1.05; font-weight: 800; letter-spacing: -.01em; font-size: clamp(32px, 4vw, 46px) }
+h1, h2 { margin: 0; line-height: 1.05; font-weight: 800; letter-spacing: -.01em; font-size: clamp(32px, 4vw, 46px); text-wrap: balance }
 h1 { font-size: clamp(42px, 6vw, 72px); line-height: 1.02; letter-spacing: -.02em; text-wrap: balance }
 p { margin: 0 }
 .hush { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
@@ -23,6 +23,7 @@ p { margin: 0 }
 .bar { padding-block: 20px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center }
 .brand { font-size: 22px; font-weight: 800; flex-grow: 1; text-decoration: none }
 nav { display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: 600 } nav a { padding: 10px 0; text-decoration: none }
+@media (max-width: 480px) { .bar nav { gap: 4px 16px; font-size: 15px } }
 .foot h2 { margin-bottom: 12px } .foot .lead { margin-bottom: 28px } .foot .small { margin-top: 16px } .foot { padding-bottom: 32px }
 .end { margin-top: 64px; padding-top: 20px; border-top: 2px solid var(--ink); font-weight: 600; display: flex; flex-wrap: wrap; gap: 4px 32px; justify-content: space-between }
 .plain { font-size: 22px; font-weight: 600; color: var(--grey) }

@@ -19,6 +19,10 @@ Commands make the male voice. Put `VOICE=f` in front of the voice, check-voice a
 
 Listen to every clip before posting. Whisper catches wrong words, not a slightly wrong vowel. To correct a pronunciation, set `say_word` or `say_line` with phonemes, as day 16 does.
 
+## Change the speaking page
+
+Edit `src/data/speaking.json`, then for sentence 4 run `uv run scripts/speaking.py 4` with `VOICE=m` and again with `VOICE=f`. `pnpm check-voice speaking` listens back.
+
 ## Post
 
 Videos are in `studio/out/` (not in git), text to paste in `studio/captions.md`. Schedule a week at a time in Instagram and YouTube Studio, with the AI-generated content label on.

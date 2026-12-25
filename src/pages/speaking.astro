@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import Voice from '../components/Voice.astro';
+import topics from '../data/speaking.json';
+const first = topics[0].items[0];
+---
+<Base title="Speaking practice: say it better | Spare Accent" description="Thirty everyday sentences that often go wrong in spoken English. Say the better version, hear it and record yourself.">
+<section class="wrap head">
+<div><h1>Say it better</h1>
+<p class="lead">Read the sentence, say a better version out loud, then check. Five topics, six sentences each.</p></div>
+<Voice />
+</section>
+<section class="navy">
+<div class="wrap picker">
+<div class="topics" role="group" aria-label="Topics">{topics.map((t, i) => <button type="button" data-topic={i} aria-pressed={i === 0 ? 'true' : 'false'}><span>{t.name}</span><small>0 of {t.items.length}</small></button>)}</div>
+<div class="card" data-lab>
+<div><p class="plain"><span data-label>{topics[0].ask}</span></p><p class="line" data-wrong tabindex="-1">{first.wrong}</p></div>
+<div data-ask><p class="tip">Say your version out loud first.</p><button class="btn" type="button" data-check>Check my sentence</button></div>
+<div data-answer hidden>
+<p class="plain">Say</p><p class="line right" data-right tabindex="-1">{first.right}</p><p class="tip" data-why>{first.why}</p>
+<div class="row"><button class="btn" type="button" data-play="/media/m/speaking/1.m4a">Hear it</button><button class="btn line" type="button" data-play="/media/m/speaking/1_slow.m4a">Slow</button><button class="btn line" type="button" data-rec>Record</button><button class="btn line" type="button" data-both disabled>Play both</button><button class="btn line" type="button" data-mine disabled>Only mine</button></div>
+<p class="small" role="status" data-note>Record yourself and compare. Recordings stay in this tab.</p>
+<button class="btn sun" type="button" data-next>Next sentence</button>
+</div>
+</div>
+</div>
+</section>
+<section class="white">
+<div class="wrap">
+<h2>All thirty sentences</h2>
+<p class="lead sub">Come back to this list before a call or an interview.</p>
+{topics.map((t) => <details><summary>{t.name}</summary>
+{t.kind === 'swap' && <p class="tip">These are normal in Indian English. Swap them only when you’re talking to someone who may not know them.</p>}
+<ul>{t.items.map((s) => <li><div><p class="was">{s.wrong}</p><p class="now">{s.right}</p></div><button class="btn line" type="button" data-play={`/media/m/speaking/${s.id}.m4a`} aria-label={`Hear: ${s.right}`}>Hear it</button></li>)}</ul></details>)}
+</div>
+</section>
+</Base>
+<script>
+import topics from '../data/speaking.json';
+import { play } from '../scripts/clips.js';
+import { lab } from '../scripts/lab.js';
+const KEY = 'spare-accent-speaking', $ = (s) => document.querySelector(s);
+const buttons = [...document.querySelectorAll('[data-topic]')], clips = [...document.querySelectorAll('[data-lab] [data-play]')];
+let seen = new Set(), t = 0, i = 0;
+try { const a = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(a)) seen = new Set(a); } catch { /* private mode */ }
+const item = () => topics[t].items[i], src = () => `/media/m/speaking/${item().id}.m4a`;
+const rec = lab($('[data-lab]'), src, 'Got it. Play both and compare.');
+const open = (n) => Math.max(0, topics[n].items.findIndex((s) => !seen.has(s.id)));
+const left = () => { for (let k = 1; k <= topics.length; k++) { const n = (t + k) % topics.length; if (topics[n].items.some((s) => !seen.has(s.id))) return n; } return (t + 1) % topics.length; };
+function counts() { buttons.forEach((b, n) => { b.querySelector('small').textContent = `${topics[n].items.filter((s) => seen.has(s.id)).length} of ${topics[n].items.length}`; }); }
+function show(nt, ni) {
+  t = nt; i = ni; const s = item();
+  buttons.forEach((b, n) => b.setAttribute('aria-pressed', String(n === t)));
+  $('[data-label]').textContent = topics[t].ask; $('[data-wrong]').textContent = s.wrong;
+  $('[data-right]').textContent = s.right; $('[data-why]').textContent = s.why;
+  clips[0].dataset.play = src(); clips[1].dataset.play = src().replace('.m4a', '_slow.m4a');
+  $('[data-next]').textContent = i < topics[t].items.length - 1 ? 'Next sentence' : 'Next topic';
+  $('[data-ask]').hidden = false; $('[data-answer]').hidden = true; rec.reset();
+}
+buttons.forEach((b, n) => b.addEventListener('click', () => { show(n, open(n)); $('[data-lab]').scrollIntoView({ block: 'nearest' }); }));
+$('[data-check]').addEventListener('click', () => {
+  $('[data-ask]').hidden = true; $('[data-answer]').hidden = false; $('[data-right]').focus({ preventScroll: true });
+  seen.add(item().id); try { localStorage.setItem(KEY, JSON.stringify([...seen])); } catch { /* private mode */ }
+  counts(); play(src());
+});
+$('[data-next]').addEventListener('click', () => {
+  if (i < topics[t].items.length - 1) show(t, i + 1); else { const n = left(); show(n, open(n)); }
+  $('[data-wrong]').focus({ preventScroll: true }); $('[data-lab]').scrollIntoView({ block: 'nearest' });
+});
+counts(); const at = topics.findIndex((x) => x.items.some((s) => !seen.has(s.id))); show(Math.max(0, at), open(Math.max(0, at)));
+</script>
+<style>
+.head { padding-top: 24px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: end; justify-content: space-between } .head > div:first-child { flex: 1 1 440px; min-width: 0 } .head .lead { margin-top: 16px }
+.head :global(.voice) { margin: 0 }
+.picker { display: flex; flex-wrap: wrap; gap: 24px 48px }
+.topics { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column }
+.topics button { min-height: 56px; padding: 12px 18px; border: 0; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; font-size: 18px; font-weight: 700; background: none; color: #fff } .topics small { flex: none; font-size: 15px; font-weight: 500 }
+.topics button:hover { background: #33295c } .topics button[aria-pressed=true] { background: var(--sun); color: var(--ink) }
+.card { flex: 2 1 420px; min-width: 0; background: #fff; color: var(--ink); border-radius: 28px; padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 28px; min-height: 400px }
+.card :focus-visible { outline-color: var(--red) } .card [tabindex]:focus { outline: none }
+.line:is(p) { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; line-height: 1.15; letter-spacing: -.01em; margin-top: 6px; text-wrap: balance } .right { color: var(--red) }
+.plain { font-size: 18px } .tip { font-size: 19px; max-width: 34em; margin: 16px 0 24px } .card .small { margin: 16px 0 24px; color: var(--grey) }
+.sub { margin: 8px 0 28px } details { border-top: 2px solid var(--mist) } summary { padding: 18px 0; font-size: 20px; font-weight: 700; cursor: pointer } summary:hover { color: var(--red) }
+ul { list-style: none; margin: 0 0 24px; padding: 0 } li { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; padding: 14px 0 } li > div { flex: 1 1 260px; min-width: 0 } .was { color: var(--grey) } .now { font-size: 20px; font-weight: 700 } details .tip { margin-top: 0 }
+@media (max-width: 800px) { .head { padding-bottom: 28px } .picker { padding-top: 28px } .card { order: -1; flex-basis: 100%; min-height: 0 } }
+</style>
