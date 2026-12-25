@@ -1,5 +1,5 @@
 // The male voice is in the page; the female one swaps /media/m/ for /media/f/.
-const KEY = 'minute-english-voice';
+const KEY = 'spare-accent-voice';
 let now = 'm';
 try { if (localStorage.getItem(KEY) === 'f') now = 'f'; } catch { /* private mode */ }
 export const voice = () => now;

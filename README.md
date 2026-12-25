@@ -1,4 +1,4 @@
-# Minute English
+# Spare Accent
 
 Thirty one-minute lessons in American pronunciation for Indian English speakers: a site to practise on, and a vertical video per day for Instagram Reels and YouTube Shorts.
 

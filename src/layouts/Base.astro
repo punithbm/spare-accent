@@ -27,7 +27,7 @@ const social = site.instagram || site.youtube;
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
 <header class="wrap bar">
-<a class="brand" href="/">Minute English</a>
+<a class="brand" href="/">Spare Accent</a>
 <nav aria-label="Main">
 <a href="/lessons">Lessons</a>
 <a href="/#minute">How it works</a>
@@ -46,7 +46,7 @@ const social = site.instagram || site.youtube;
 <button class={social ? 'btn line' : 'btn'} type="button" data-ics>Other calendars</button>
 </div>
 <p class="small">The reminder is set for 8 am every day for thirty days, starting tomorrow. You can change the time in your calendar.</p>
-<div class="end"><span>Minute English. Made in Bangalore.</span><span>The voice is AI-generated. Your recordings never leave your device.</span></div>
+<div class="end"><span>Spare Accent. Made in Bangalore.</span><span>The voice is AI-generated. Your recordings never leave your device.</span></div>
 </div>
 </footer>
 <script>
@@ -55,18 +55,18 @@ const start = new Date(); start.setDate(start.getDate() + 1);
 const p = (n) => String(n).padStart(2, '0');
 const day = `${start.getFullYear()}${p(start.getMonth() + 1)}${p(start.getDate())}`;
 const from = `${day}T080000`, to = `${day}T080500`, rule = 'RRULE:FREQ=DAILY;COUNT=30';
-const link = `${location.origin}/today`, title = 'Minute English: one minute of practice';
+const link = `${location.origin}/today`, title = 'Spare Accent: one minute of practice';
 const g = document.querySelector('[data-gcal]');
 g.href = `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: title, details: link, dates: `${from}/${to}`, recur: rule })}`;
 g.target = '_blank'; g.rel = 'noopener';
 document.querySelector('[data-ics]').addEventListener('click', () => {
   const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Minute English//EN', 'BEGIN:VEVENT', `UID:${day}@minute-english`, `DTSTAMP:${stamp}`,
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Spare Accent//EN', 'BEGIN:VEVENT', `UID:${day}@spare-accent`, `DTSTAMP:${stamp}`,
     `DTSTART:${from}`, `DTEND:${to}`, rule, `SUMMARY:${title}`, `DESCRIPTION:${link}`, `URL:${link}`,
     'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${title}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-  a.download = 'minute-english.ics'; a.click();
+  a.download = 'spare-accent.ics'; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 });
 </script>

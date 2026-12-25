@@ -1,5 +1,5 @@
 // Finished days live in this browser only.
-const KEY = 'minute-english-done';
+const KEY = 'spare-accent-done';
 export const total = 30;
 export function done() {
   try { const a = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(a) ? a.filter((n) => n >= 1 && n <= total) : []; } catch { return []; }

@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// On Vercel this is the project's own domain, so links follow a new domain on the next deploy.
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? 'minute-english.vercel.app';
+// The public address. Change it here when a custom domain is added.
+const host = 'spare-accent.vercel.app';
 
 export default defineConfig({
   site: `https://${host}`,

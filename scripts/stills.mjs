@@ -32,7 +32,7 @@ function html(l, state) {
     shape: `${word(l, 170)}<p class="tip">${esc(l.tip)}</p>`,
     word_listen: word(l, 290), word_turn: word(l, 290),
     line_listen: `<p class="line">“${esc(l.line)}”</p>`, line_turn: `<p class="line">“${esc(l.line)}”</p>`,
-    end: `<p class="line">Day ${l.n} done.</p><p class="tip">${next ? `Tomorrow: ${esc(next.name[0].toLowerCase() === 'z' || /^(V|ER)/.test(next.name) ? next.name : next.name[0].toLowerCase() + next.name.slice(1))}.` : 'That’s all thirty. Go back to day 1 and hear the difference.'}</p><div class="brand">Minute English</div>`,
+    end: `<p class="line">Day ${l.n} done.</p><p class="tip">${next ? `Tomorrow: ${esc(next.name[0].toLowerCase() === 'z' || /^(V|ER)/.test(next.name) ? next.name : next.name[0].toLowerCase() + next.name.slice(1))}.` : 'That’s all thirty. Go back to day 1 and hear the difference.'}</p><div class="brand">Spare Accent</div>`,
   }[state];
   return `<style>
 @font-face{font-family:R;src:url(data:font/woff2;base64,${font});font-weight:400 800}
