@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import lessons from '../data/lessons.json';
+const data = [{ '@type': 'ItemList', name: '30 American pronunciation lessons', numberOfItems: lessons.length, itemListElement: lessons.map((l) => ({ '@type': 'ListItem', position: l.n, name: `${l.name}: ${l.word}`, url: new URL(`/day/${l.n}`, Astro.site).href })) }];
 ---
-<Base title="All thirty days | Spare Accent" description="Thirty one-minute lessons in American pronunciation for Indian English speakers, from the soft T to question tunes.">
+<Base title="30 American pronunciation lessons for Indian speakers | Spare Accent" description="Thirty free one-minute video lessons in American pronunciation for Indian English speakers, from the soft T and strong R to linking words and question tunes." data={data}>
 <section class="wrap">
-<h1>All thirty days</h1>
+<h1>Thirty days of American pronunciation</h1>
 <p class="lead" data-count>One minute each. Go in order, or jump to the sound you need.</p>
 <ol>{lessons.map((l) => <li data-n={l.n}><a href={`/day/${l.n}`}><span>Day {l.n}</span><b>{l.name}</b><i>{l.word}</i><em hidden>Done</em></a></li>)}</ol>
 </section>

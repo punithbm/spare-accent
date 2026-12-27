@@ -33,6 +33,10 @@ When the accounts exist, put their full URLs in `src/data/site.json`. The Follow
 
 `node scripts/images.mjs` makes the preview picture for every page. Run it after changing a lesson’s name or word.
 
+## Search
+
+Titles and descriptions are in each page, structured data in `src/layouts/Base.astro` and the pages, the home page questions in `src/data/faq.json`, and the summary for AI assistants at `/llms.txt`.
+
 ## Site
 
 `pnpm dev` to run it, `node scripts/test.mjs <url>` to test it, `vercel deploy --prod` to ship it. There is no backend: progress is in localStorage, recordings stay in the tab, reminders are calendar entries.

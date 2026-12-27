@@ -2,12 +2,15 @@
 import '@fontsource-variable/rethink-sans';
 import '../styles.css';
 import site from '../data/site.json';
-const { title, description, image = '/og.png', noindex = false } = Astro.props;
+const { title, description, image = '/og.png', noindex = false, lang = 'en', alt = 'Spare Accent: free spoken English practice', data = [] } = Astro.props;
 const url = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site);
+// What the page is, for search engines and AI assistants.
+const org = { '@type': 'Organization', '@id': `${Astro.site}#org`, name: 'Spare Accent', url: Astro.site, logo: new URL('/icon-512.png', Astro.site), ...((site.instagram || site.youtube) && { sameAs: [site.instagram, site.youtube].filter(Boolean) }) };
+const graph = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, { '@type': 'WebSite', '@id': `${Astro.site}#site`, name: 'Spare Accent', url: Astro.site, inLanguage: 'en', publisher: { '@id': org['@id'] } }, ...data] }).replace(/</g, '\\u003c');
 const social = site.instagram || site.youtube;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,16 +20,23 @@ const social = site.instagram || site.youtube;
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={url}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spare Accent">
+<meta property="og:locale" content={lang === 'kn' ? 'kn_IN' : 'en_US'}>
 <meta property="og:image" content={new URL(image, Astro.site)}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={alt}>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFC21A">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
+{!noindex && <script is:inline type="application/ld+json" set:html={graph} />}
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
-<header class="wrap bar">
+<header class="wrap bar" lang="en">
 <a class="brand" href="/">Spare Accent</a>
 <nav aria-label="Main">
 <a href="/lessons">Lessons</a>
@@ -38,7 +48,7 @@ const social = site.instagram || site.youtube;
 </nav>
 </header>
 <main id="main"><slot /></main>
-<footer id="follow">
+<footer id="follow" lang="en">
 <div class="wrap foot">
 <h2>Get tomorrow’s minute</h2>
 <p class="lead">One video a day for thirty days. Free, with no sign-up.</p>

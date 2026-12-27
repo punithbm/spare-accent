@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Voice from '../components/Voice.astro';
 import talks from '../data/talk.json';
 ---
-<Base title="Practise real conversations | Spare Accent" description="Six short role-plays for spoken English: an interview, a team call, small talk, a coffee shop, a phone call and polite disagreement." image="/og/conversations.png">
+<Base title="English conversation practice: interview, calls, small talk | Spare Accent" description="Practise spoken English with six free role-plays: a job interview, a team call, small talk, a coffee shop, a phone call and polite disagreement." data={[{ '@type': 'LearningResource', name: 'English conversation practice', url: new URL('/conversations', Astro.site).href, learningResourceType: 'Practice', teaches: 'Spoken English conversation', inLanguage: 'en', isAccessibleForFree: true }]} image="/og/conversations.png">
 <section class="wrap head">
 <div><h1>Practise a real conversation</h1>
 <p class="lead">Listen once. Then play your part: the other person speaks, and the site waits while you answer out loud.</p></div>

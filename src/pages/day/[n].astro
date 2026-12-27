@@ -9,9 +9,17 @@ export function getStaticPaths() { return lessons.map((l) => ({ params: { n: Str
 const { l } = Astro.props;
 const prev = lessons[l.n - 2], next = lessons[l.n];
 const topic = topics.find((t) => t.items.some((s) => s.id === l.n)), sentence = topic.items.find((s) => s.id === l.n);
+// Whole sentences only, within what search results show.
+const about = l.tip.match(/[^.;?!]+[.;?!]+”?\s*/g).reduce((a, s) => ((a + s).trim().length <= 155 ? a + s : `${a}\n`), `How to say “${l.word}” in American English. `).split('\n')[0].trim().replace(/;$/, '.');
+const at = (p) => new URL(p, Astro.site).href;
+const data = [
+  { '@type': 'VideoObject', name: `Day ${l.n}: ${l.name}. How Americans say “${l.word}”`, description: `${l.tip} Say it out loud: “${l.line}”`, thumbnailUrl: at(`/media/m/${l.n}/poster.jpg`), contentUrl: at(`/media/m/${l.n}/video.mp4`), uploadDate: '2026-12-25T18:00:00+05:30', duration: 'PT1M', inLanguage: 'en-US', isFamilyFriendly: true, publisher: { '@id': at('/#org') } },
+  { '@type': 'LearningResource', name: `${l.name}: American pronunciation`, url: at(`/day/${l.n}`), learningResourceType: 'Lesson', teaches: `American English pronunciation of “${l.word}”`, inLanguage: 'en', isAccessibleForFree: true, timeRequired: 'PT1M', position: l.n, provider: { '@id': at('/#org') } },
+  { '@type': 'BreadcrumbList', itemListElement: [['Lessons', '/lessons'], [`Day ${l.n}: ${l.name}`, `/day/${l.n}`]].map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: at(p) })) },
+];
 const m = `/media/m/${l.n}`;
 ---
-<Base title={`Day ${l.n}: ${l.name} | Spare Accent`} description={`How to say “${l.word}” in American English. ${l.tip}`} image={`/og/day-${l.n}.png`}>
+<Base title={`${l.name}: how Americans say “${l.word}” | Spare Accent`} description={about} alt={`Day ${l.n}: ${l.name}, ${l.word}`} data={data} image={`/og/day-${l.n}.png`}>
 <section class="wrap lesson">
 <div class="side"><Phone n={l.n} name={l.name} /><Voice /></div>
 <article>

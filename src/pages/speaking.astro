@@ -4,7 +4,7 @@ import Voice from '../components/Voice.astro';
 import topics from '../data/speaking.json';
 const first = topics[0].items[0];
 ---
-<Base title="Speaking practice: say it better | Spare Accent" description="Thirty everyday sentences that often go wrong in spoken English. Say the better version, hear it and record yourself." image="/og/speaking.png">
+<Base title="Common spoken English mistakes, with audio | Spare Accent" description="Did you went or did you go? Fix thirty common mistakes Indian speakers make in spoken English. Say the better version, hear it and record yourself." data={[{ '@type': 'LearningResource', name: 'Common spoken English mistakes', url: new URL('/speaking', Astro.site).href, learningResourceType: 'Practice', teaches: 'Spoken English grammar', inLanguage: 'en', isAccessibleForFree: true }]} image="/og/speaking.png">
 <section class="wrap head">
 <div><h1>Say it better</h1>
 <p class="lead">Read the sentence, say a better version out loud, then check. Five topics, six sentences each.</p></div>

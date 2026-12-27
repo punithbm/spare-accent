@@ -4,9 +4,11 @@ import Phone from '../components/Phone.astro';
 import Voice from '../components/Voice.astro';
 import Parts from '../components/Parts.astro';
 import lessons from '../data/lessons.json';
+import faq from '../data/faq.json';
 const week = lessons.slice(0, 7);
+const data = [{ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
-<Base title="Spare Accent: American English, one minute a day" description="Free spoken English practice for Indian speakers: a one-minute American pronunciation video a day, real conversations, casual talk and a Kannada page for beginners.">
+<Base title="American English pronunciation practice for Indians | Spare Accent" description="Free spoken English practice for Indian speakers: a one-minute American pronunciation video a day, real conversations, casual talk and Kannada basics." data={data}>
 <section class="wrap hero">
 <div class="copy">
 <h1>American English, one minute a day</h1>
@@ -71,6 +73,13 @@ const week = lessons.slice(0, 7);
 <p>Indian English is a full, correct way to speak. This is practice for adding an American style you can switch on for a call, an interview or a new city, and switch off when you like.</p>
 </div>
 </section>
+
+<section class="white">
+<div class="wrap">
+<h2>Questions people ask</h2>
+<div class="faq">{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}{f.link && <Fragment>{' '}<a href={f.link[0]}>{f.link[1]}</a>.</Fragment>}</p></details>)}</div>
+</div>
+</section>
 </Base>
 <script>
 import { done, next, total } from '../scripts/progress.js';
@@ -96,6 +105,7 @@ if (done().length) document.querySelector('[data-start]').textContent = done().l
 .tip { font-size: 19px; max-width: 32em } .more { font-weight: 700; padding: 12px 8px }
 .all { margin-top: 32px; font-size: 20px; font-weight: 700 } .all a:hover { color: var(--sun) }
 .steps { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px } .steps > div { min-width: 0; border-radius: 18px; padding: 22px }
+.faq { margin-top: 24px } .faq details { border-top: 2px solid var(--mist) } summary { padding: 18px 0; font-size: 20px; font-weight: 700; cursor: pointer } summary:hover { color: var(--red) } .faq p { padding-bottom: 22px; max-width: 40em; font-size: 18px }
 .paths { margin-top: 28px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) } .paths a { background: var(--mist); border-radius: 24px; padding: 26px; text-decoration: none; display: flex; flex-direction: column; gap: 10px } .paths a:hover { background: var(--ink); color: #fff } .paths b { font-size: 24px; font-weight: 800; line-height: 1.3 }
 .talk { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: center } .talk > div { flex: 1 1 400px; min-width: 0 } .talk .lead { margin: 16px 0 28px }
 .say2 { background: #fff; border-radius: 28px; padding: clamp(24px, 4vw, 44px); font-size: clamp(26px, 3.4vw, 38px); font-weight: 700; line-height: 1.25 } .say2 p + p { margin-top: 14px } .say2 s { color: var(--grey) } .say2 b { font-weight: 800; color: var(--red) }

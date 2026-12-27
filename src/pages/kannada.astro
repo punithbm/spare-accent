@@ -10,7 +10,7 @@ const rules = [
   { t: 'ಕೊನೆಯಲ್ಲಿ “ಉ” ಸೇರಿಸಬೇಡಿ', kn: ['ಬಸ್ಸು', 'ಕಾರು'], en: ['bus', 'car'], hot: [-1, -1], p: 'bus, car ತರಹದ ಪದಗಳ ಕೊನೆಗೆ “ಉ” ಸೇರಿಸಬೇಡಿ. “ಬಸ್ಸು” ಅಲ್ಲ, “ಬಸ್”.' },
 ];
 ---
-<Base title="ಕನ್ನಡದಿಂದ ಇಂಗ್ಲಿಷ್: English for Kannada speakers | Spare Accent" description="ಕನ್ನಡ ಮಾತನಾಡುವವರಿಗೆ ಸುಲಭ ಇಂಗ್ಲಿಷ್. 36 everyday English sentences for Kannada speakers, with audio and Kannada script." image="/og/kannada.png">
+<Base title="ಕನ್ನಡದಿಂದ ಇಂಗ್ಲಿಷ್: learn spoken English through Kannada" description="ಕನ್ನಡದಲ್ಲಿ ಓದಿ, ಇಂಗ್ಲಿಷ್ ಮಾತನಾಡಲು ಕಲಿಯಿರಿ. 36 everyday English sentences for Kannada speakers, with meanings, Kannada script and audio. Free." lang="kn" data={[{ '@type': 'LearningResource', name: 'Spoken English for Kannada speakers', url: new URL('/kannada', Astro.site).href, learningResourceType: 'Practice', teaches: 'Basic spoken English', inLanguage: ['kn', 'en'], isAccessibleForFree: true, educationalLevel: 'Beginner' }]} image="/og/kannada.png">
 <div class="kn" lang="kn">
 <section class="wrap head">
 <div><p class="for" lang="en">For Kannada speakers starting English</p><h1>ಇಂಗ್ಲಿಷ್ ಮಾತನಾಡಲು ಶುರು ಮಾಡಿ</h1>
@@ -40,6 +40,8 @@ const rules = [
 <p class="words">{r.kn.map((w, i) => <Fragment><span class:list={[i === r.hot[0] && 'hot']}>{w}</span>{' '}</Fragment>)}</p>
 <p class="words en" lang="en">{r.en.map((w, i) => <Fragment><span class:list={[i === r.hot[1] && 'hot']}>{w}</span>{' '}</Fragment>)}</p>
 <p>{r.p}</p></div>)}</div>
+<h2>ಎಲ್ಲಾ 36 ವಾಕ್ಯಗಳು</h2>
+<div class="all">{topics.map((t) => <details><summary>{t.name}</summary><ul>{t.items.map((s) => <li><div><p>{s.kn}</p><p class="now" lang="en">{s.right}</p><p class="was">{s.say}</p></div><button class="btn line" type="button" data-play={`/media/m/kannada/${s.id}.m4a`} aria-label={`ಕೇಳಿ: ${s.right}`}>ಕೇಳಿ</button></li>)}</ul></details>)}</div>
 <p class="small more">ಕನ್ನಡ ಲಿಪಿಯಲ್ಲಿರುವ ಉಚ್ಚಾರಣೆ ಅಂದಾಜು ಮಾತ್ರ. ಸರಿಯಾದ ಧ್ವನಿಗಾಗಿ “ಕೇಳಿ” ಒತ್ತಿ.</p>
 <div class="row"><a class="btn" href="/conversations">ಮುಂದೆ: ಸಂಭಾಷಣೆ ಅಭ್ಯಾಸ</a><a class="btn line" href="/speaking">ವಾಕ್ಯ ಸರಿಪಡಿಸಿ</a><button class="btn line" type="button" data-share="ಕನ್ನಡದಲ್ಲಿ ಓದಿ, ಉಚಿತವಾಗಿ ಇಂಗ್ಲಿಷ್ ಮಾತನಾಡಲು ಕಲಿಯಿರಿ.">ಸ್ನೇಹಿತರಿಗೆ ಕಳುಹಿಸಿ</button></div>
 </div>
@@ -94,4 +96,6 @@ label { display: flex; gap: 10px; align-items: center; min-height: 44px; font-we
 .right { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; line-height: 1.15; color: var(--red); text-wrap: balance } .card .plain { margin: 10px 0 24px; line-height: 1.5 } .card .small { margin-top: 16px; color: var(--grey) }
 .rules { margin: 28px 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)) } .rules > div { background: var(--mist); border-radius: 20px; padding: 22px }
 h3 { margin: 0 0 14px; font-size: 20px; line-height: 1.4 } .words { font-size: 21px; font-weight: 700; line-height: 1.5 } .en { margin-bottom: 14px; font-size: 24px } .hot { color: var(--red) } .more { margin-bottom: 20px }
+.all { margin: 16px 0 28px } details { border-top: 2px solid var(--mist) } summary { padding: 18px 0; font-size: 20px; font-weight: 700; cursor: pointer } summary:hover { color: var(--red) }
+ul { list-style: none; margin: 0 0 24px; padding: 0 } li { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; padding: 14px 0 } li > div { flex: 1 1 200px; min-width: 0 } .now { font-size: 20px; font-weight: 700 } .was { color: var(--grey) }
 </style>
