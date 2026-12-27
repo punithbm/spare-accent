@@ -10,7 +10,7 @@ const rules = [
   { t: 'ಕೊನೆಯಲ್ಲಿ “ಉ” ಸೇರಿಸಬೇಡಿ', kn: ['ಬಸ್ಸು', 'ಕಾರು'], en: ['bus', 'car'], hot: [-1, -1], p: 'bus, car ತರಹದ ಪದಗಳ ಕೊನೆಗೆ “ಉ” ಸೇರಿಸಬೇಡಿ. “ಬಸ್ಸು” ಅಲ್ಲ, “ಬಸ್”.' },
 ];
 ---
-<Base title="ಕನ್ನಡದಿಂದ ಇಂಗ್ಲಿಷ್: English for Kannada speakers | Spare Accent" description="ಕನ್ನಡ ಮಾತನಾಡುವವರಿಗೆ ಸುಲಭ ಇಂಗ್ಲಿಷ್. 36 everyday English sentences for Kannada speakers, with audio and Kannada script.">
+<Base title="ಕನ್ನಡದಿಂದ ಇಂಗ್ಲಿಷ್: English for Kannada speakers | Spare Accent" description="ಕನ್ನಡ ಮಾತನಾಡುವವರಿಗೆ ಸುಲಭ ಇಂಗ್ಲಿಷ್. 36 everyday English sentences for Kannada speakers, with audio and Kannada script." image="/og/kannada.png">
 <div class="kn" lang="kn">
 <section class="wrap head">
 <div><p class="for" lang="en">For Kannada speakers starting English</p><h1>ಇಂಗ್ಲಿಷ್ ಮಾತನಾಡಲು ಶುರು ಮಾಡಿ</h1>
@@ -41,12 +41,13 @@ const rules = [
 <p class="words en" lang="en">{r.en.map((w, i) => <Fragment><span class:list={[i === r.hot[1] && 'hot']}>{w}</span>{' '}</Fragment>)}</p>
 <p>{r.p}</p></div>)}</div>
 <p class="small more">ಕನ್ನಡ ಲಿಪಿಯಲ್ಲಿರುವ ಉಚ್ಚಾರಣೆ ಅಂದಾಜು ಮಾತ್ರ. ಸರಿಯಾದ ಧ್ವನಿಗಾಗಿ “ಕೇಳಿ” ಒತ್ತಿ.</p>
-<div class="row"><a class="btn" href="/conversations">ಮುಂದೆ: ಸಂಭಾಷಣೆ ಅಭ್ಯಾಸ</a><a class="btn line" href="/speaking">ವಾಕ್ಯ ಸರಿಪಡಿಸಿ</a></div>
+<div class="row"><a class="btn" href="/conversations">ಮುಂದೆ: ಸಂಭಾಷಣೆ ಅಭ್ಯಾಸ</a><a class="btn line" href="/speaking">ವಾಕ್ಯ ಸರಿಪಡಿಸಿ</a><button class="btn line" type="button" data-share="ಕನ್ನಡದಲ್ಲಿ ಓದಿ, ಉಚಿತವಾಗಿ ಇಂಗ್ಲಿಷ್ ಮಾತನಾಡಲು ಕಲಿಯಿರಿ.">ಸ್ನೇಹಿತರಿಗೆ ಕಳುಹಿಸಿ</button></div>
 </div>
 </section>
 </div>
 </Base>
 <script>
+import '../scripts/share.js';
 import topics from '../data/kannada.json';
 import { play } from '../scripts/clips.js';
 import { lab } from '../scripts/lab.js';

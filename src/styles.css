@@ -36,6 +36,7 @@ nav { display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: 600 } nav a { 
 .play[hidden] { display: none }
 .say { border-top: 2px solid var(--mist); padding-top: 22px } .say b { font-weight: 600; color: var(--grey) } .say p { font-size: 26px; line-height: 1.25; font-weight: 700 }
 /* Speaking and conversation pages */
+.share { margin-top: 28px } .wrap.next { padding-block: 40px }
 .head { padding-top: 24px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: end; justify-content: space-between } .head > div:first-child { flex: 1 1 440px; min-width: 0 } .head .lead { margin-top: 16px }
 .head .voice.voice { margin: 0 }
 .board { display: flex; flex-wrap: wrap; gap: 24px 48px }

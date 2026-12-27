@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Voice from '../components/Voice.astro';
 import rounds from '../data/casual.json';
 ---
-<Base title="Casual English: talk without overthinking | Spare Accent" description="Your work English is fine, but casual talk makes you freeze? Practise quick replies against a timer and learn to keep talking.">
+<Base title="Casual English: talk without overthinking | Spare Accent" description="Your work English is fine, but casual talk makes you freeze? Practise quick replies against a timer and learn to keep talking." image="/og/casual.png">
 <section class="wrap head">
 <div><h1>Talk first, think later</h1>
 <p class="lead">For people whose work English is fine but who freeze in casual talk. Answer before you’re ready. Mistakes are allowed here, long silences aren’t.</p></div>
@@ -31,6 +31,7 @@ import rounds from '../data/casual.json';
 <h2>Keep talking</h2>
 <p class="lead">Tell the same story three times: 60 seconds, then 45, then 30. You know what to say by the second time, so the words come faster.</p>
 <ul><li>Don’t stop to fix mistakes.</li><li>Don’t translate in your head. Use the easy word you already have.</li><li>Stuck? Say one of these and carry on: <b>so, anyway</b>, <b>what I mean is</b>, <b>it’s kind of like</b>, <b>how do I put this</b>.</li></ul>
+<p class="share"><button class="btn line" type="button" data-share="Practise casual English without overthinking, free.">Share this page</button></p>
 </div>
 <div class="story">
 <p>Talk about</p><p class="topic" data-topic>the best meal you’ve had this year</p>
@@ -43,6 +44,7 @@ import rounds from '../data/casual.json';
 </section>
 </Base>
 <script>
+import '../scripts/share.js';
 import { play, stop } from '../scripts/clips.js';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const say = $('[data-say]'), halt = $('[data-halt]'), go = $('[data-run]'), bar = $('[data-bar]'), card = $('[data-card]'), hint = say.textContent;

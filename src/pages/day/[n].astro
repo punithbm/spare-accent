@@ -11,7 +11,7 @@ const prev = lessons[l.n - 2], next = lessons[l.n];
 const topic = topics.find((t) => t.items.some((s) => s.id === l.n)), sentence = topic.items.find((s) => s.id === l.n);
 const m = `/media/m/${l.n}`;
 ---
-<Base title={`Day ${l.n}: ${l.name} | Spare Accent`} description={`How to say “${l.word}” in American English. ${l.tip}`}>
+<Base title={`Day ${l.n}: ${l.name} | Spare Accent`} description={`How to say “${l.word}” in American English. ${l.tip}`} image={`/og/day-${l.n}.png`}>
 <section class="wrap lesson">
 <div class="side"><Phone n={l.n} name={l.name} /><Voice /></div>
 <article>
@@ -50,6 +50,7 @@ const m = `/media/m/${l.n}`;
 </Base>
 <script>
 import { done, set } from '../../scripts/progress.js';
+import '../../scripts/share.js';
 import { lab } from '../../scripts/lab.js';
 const $ = (s) => document.querySelector(s);
 const root = $('[data-lab]');
@@ -59,13 +60,6 @@ const d = $('[data-done]'), n = Number(d.dataset.done);
 const paint = () => { const on = done().includes(n); d.setAttribute('aria-pressed', String(on)); d.textContent = on ? `Day ${n} is done` : `Mark day ${n} done`; };
 d.addEventListener('click', () => { set(n, !done().includes(n)); paint(); }); paint();
 $('video').addEventListener('ended', () => { set(n, true); paint(); });
-
-const s = $('[data-share]');
-s.addEventListener('click', async () => {
-  const text = s.dataset.share, link = location.origin + location.pathname;
-  if (navigator.share) { try { await navigator.share({ title: document.title, text, url: link }); } catch { /* closed */ } }
-  else window.open(`https://wa.me/?text=${encodeURIComponent(`${text} ${link}`)}`, '_blank', 'noopener');
-});
 </script>
 <style>
 .lesson { padding-top: 24px; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: center }

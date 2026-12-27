@@ -1,6 +1,6 @@
 # Spare Accent
 
-Thirty one-minute lessons in American pronunciation for Indian English speakers: a site to practise on, and a vertical video per day for Instagram Reels and YouTube Shorts.
+Thirty one-minute lessons in American pronunciation for Indian English speakers: a site to practise on, and a vertical video per day for Instagram Reels and YouTube Shorts. The site also has sentences to fix (`/speaking`), role-plays (`/conversations`), casual talk (`/casual`) and a beginner page in Kannada (`/kannada`).
 
 ## Change a lesson
 
@@ -28,6 +28,10 @@ Edit `src/data/speaking.json`, then for sentence 4 run `uv run scripts/speaking.
 Videos are in `studio/out/` (not in git), text to paste in `studio/captions.md`. Schedule a week at a time in Instagram and YouTube Studio, with the AI-generated content label on.
 
 When the accounts exist, put their full URLs in `src/data/site.json`. The Follow buttons appear on the next deploy.
+
+## Share pictures
+
+`node scripts/images.mjs` makes the preview picture for every page. Run it after changing a lesson’s name or word.
 
 ## Site
 

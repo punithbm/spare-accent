@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Voice from '../components/Voice.astro';
 import talks from '../data/talk.json';
 ---
-<Base title="Practise real conversations | Spare Accent" description="Six short role-plays for spoken English: an interview, a team call, small talk, a coffee shop, a phone call and polite disagreement.">
+<Base title="Practise real conversations | Spare Accent" description="Six short role-plays for spoken English: an interview, a team call, small talk, a coffee shop, a phone call and polite disagreement." image="/og/conversations.png">
 <section class="wrap head">
 <div><h1>Practise a real conversation</h1>
 <p class="lead">Listen once. Then play your part: the other person speaks, and the site waits while you answer out loud.</p></div>
@@ -24,8 +24,10 @@ import talks from '../data/talk.json';
 </div>
 </div>
 </section>
+<section class="white"><div class="wrap row next"><a class="btn" href="/casual">Next: quick replies</a><button class="btn line" type="button" data-share="Practise real English conversations out loud, free.">Share this page</button></div></section>
 </Base>
 <script>
+import '../scripts/share.js';
 import { play, stop } from '../scripts/clips.js';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const say = $('[data-say]'), halt = $('[data-halt]'), runs = $$('[data-run]'), hint = say.textContent;

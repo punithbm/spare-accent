@@ -19,6 +19,8 @@ ${l.tip}
 
 Now say it out loud: “${l.line}”
 
+Practise free: spare-accent.vercel.app/day/${l.n}
+
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
 ${tags}

@@ -18,6 +18,8 @@ Between vowels, when the second is unstressed, an American T becomes a quick, li
 
 Now say it out loud: “Better get a bottle of water.”
 
+Practise free: spare-accent.vercel.app/day/1
+
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
 #AmericanEnglish #EnglishPronunciation #SpokenEnglish #LearnEnglish #IndianEnglish
@@ -38,6 +40,8 @@ car = KARR
 Always finish the R. Pull your tongue back without letting it touch the roof of your mouth, and hold the sound.
 
 Now say it out loud: “Park the car near the door.”
+
+Practise free: spare-accent.vercel.app/day/2
 
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
@@ -60,6 +64,8 @@ For V, rest your top teeth on your lower lip and buzz. For W, round your lips an
 
 Now say it out loud: “We’ll visit the village on Wednesday.”
 
+Practise free: spare-accent.vercel.app/day/3
+
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
 #AmericanEnglish #EnglishPronunciation #SpokenEnglish #LearnEnglish #IndianEnglish
@@ -80,6 +86,8 @@ think, this = THINK THIS
 Put the tip of your tongue lightly between your teeth and let air flow. Add voice for “this”, only air for “think”.
 
 Now say it out loud: “I think this is the third one.”
+
+Practise free: spare-accent.vercel.app/day/4
 
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
@@ -102,6 +110,8 @@ P, T and K get a small burst of air at the start of a stressed syllable. Hold yo
 
 Now say it out loud: “Pay Tim ten dollars for the tickets.”
 
+Practise free: spare-accent.vercel.app/day/5
+
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
 #AmericanEnglish #EnglishPronunciation #SpokenEnglish #LearnEnglish #IndianEnglish
@@ -122,6 +132,8 @@ photographer = fuhTAHgruhfer
 Stretch one syllable and rush the rest. In “photograph” the stress is on the first syllable; here it moves to the second.
 
 Now say it out loud: “The photographer took one photograph.”
+
+Practise free: spare-accent.vercel.app/day/6
 
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
@@ -144,6 +156,8 @@ Land on the words that carry meaning and let the small words shrink. This change
 
 Now say it out loud: “I’ll call you tomorrow about the meeting.”
 
+Practise free: spare-accent.vercel.app/day/7
+
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
 #AmericanEnglish #EnglishPronunciation #SpokenEnglish #LearnEnglish #IndianEnglish
@@ -164,6 +178,8 @@ rich, reach = RICH REECH
 For “rich”, relax your mouth and keep it quick. For “reach”, smile a little and hold the vowel longer.
 
 Now say it out loud: “It’s easy to reach the big kitchen.”
+
+Practise free: spare-accent.vercel.app/day/8
 
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
@@ -186,6 +202,8 @@ Drop your jaw and spread your lips, as in “cat”. Americans use this same sou
 
 Now say it out loud: “Ask the class after lunch.”
 
+Practise free: spare-accent.vercel.app/day/9
+
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
 #AmericanEnglish #EnglishPronunciation #SpokenEnglish #LearnEnglish #IndianEnglish
@@ -206,6 +224,8 @@ hot = HAHT
 Open wide and leave your lips unrounded. It is close to the “ah” you say for a doctor.
 
 Now say it out loud: “Stop at the shop for a hot chocolate.”
+
+Practise free: spare-accent.vercel.app/day/10
 
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
@@ -228,6 +248,8 @@ This vowel moves. Start with loose lips, then close them into a small circle as 
 
 Now say it out loud: “I won’t go home alone.”
 
+Practise free: spare-accent.vercel.app/day/11
+
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
 #AmericanEnglish #EnglishPronunciation #SpokenEnglish #LearnEnglish #IndianEnglish
@@ -248,6 +270,8 @@ late = LAYT
 This vowel moves too. Start with “eh” and slide up towards “ee” before you close the word.
 
 Now say it out loud: “They came late on the same day.”
+
+Practise free: spare-accent.vercel.app/day/12
 
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
@@ -270,6 +294,8 @@ Unstressed vowels often fade to a short, lazy “uh”. Only the middle of “ba
 
 Now say it out loud: “I had a banana and a sandwich.”
 
+Practise free: spare-accent.vercel.app/day/13
+
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
 #AmericanEnglish #EnglishPronunciation #SpokenEnglish #LearnEnglish #IndianEnglish
@@ -290,6 +316,8 @@ full = FULL
 At the end of a word, pull the back of your tongue up and back as you make the L. It should sound deep, almost like “fuol”.
 
 Now say it out loud: “Call me when the hall is full.”
+
+Practise free: spare-accent.vercel.app/day/14
 
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
@@ -312,6 +340,8 @@ Go straight to the R. There is no separate vowel before it, so hold “er” as 
 
 Now say it out loud: “The first nurse works on Thursday.”
 
+Practise free: spare-accent.vercel.app/day/15
+
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
 #AmericanEnglish #EnglishPronunciation #SpokenEnglish #LearnEnglish #IndianEnglish
@@ -332,6 +362,8 @@ twenty = TWENee
 After an N, Americans often drop the T in everyday speech. Go from the N straight to the next vowel.
 
 Now say it out loud: “I met twenty people at the center.”
+
+Practise free: spare-accent.vercel.app/day/16
 
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
@@ -354,6 +386,8 @@ Catch the air in your throat for the T, then let the N out through your nose. Th
 
 Now say it out loud: “I’ve forgotten which button it was.”
 
+Practise free: spare-accent.vercel.app/day/17
+
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
 #AmericanEnglish #EnglishPronunciation #SpokenEnglish #LearnEnglish #IndianEnglish
@@ -374,6 +408,8 @@ school = SKOOL
 Begin on the S itself, like a small hiss. Do not add “ee” or “ih” before it.
 
 Now say it out loud: “The school is on a small street.”
+
+Practise free: spare-accent.vercel.app/day/18
 
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
@@ -396,6 +432,8 @@ When you add an S after a vowel or a voiced sound, it buzzes like a Z. Touch you
 
 Now say it out loud: “He was busy for three days.”
 
+Practise free: spare-accent.vercel.app/day/19
+
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
 #AmericanEnglish #EnglishPronunciation #SpokenEnglish #LearnEnglish #IndianEnglish
@@ -416,6 +454,8 @@ worked = WERKT
 After sounds like K, P and S, the ending is just a quick T. It does not add a syllable.
 
 Now say it out loud: “I worked, cooked and walked home.”
+
+Practise free: spare-accent.vercel.app/day/20
 
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
@@ -438,6 +478,8 @@ Make a “sh” and switch your voice on. The same sound sits in the middle of m
 
 Now say it out loud: “I usually measure it twice.”
 
+Practise free: spare-accent.vercel.app/day/21
+
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
 #AmericanEnglish #EnglishPronunciation #SpokenEnglish #LearnEnglish #IndianEnglish
@@ -458,6 +500,8 @@ zero = ZEERoh
 Keep your tongue tip close to the ridge without touching it, so the air never stops. For J, the air stops first, then bursts out.
 
 Now say it out loud: “The zip code has two zeros.”
+
+Practise free: spare-accent.vercel.app/day/22
 
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
@@ -480,6 +524,8 @@ Join a final consonant to the next vowel so three words sound like one. The T in
 
 Now say it out loud: “Pick it up and turn it off.”
 
+Practise free: spare-accent.vercel.app/day/23
+
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
 #AmericanEnglish #EnglishPronunciation #SpokenEnglish #LearnEnglish #IndianEnglish
@@ -500,6 +546,8 @@ a record, to record = uh REHkerd tuh rihKORD
 For the noun, stress the first part. For the verb, stress the second. Present, object and permit work the same way.
 
 Now say it out loud: “Record the song and break the record.”
+
+Practise free: spare-accent.vercel.app/day/24
 
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
@@ -522,6 +570,8 @@ When two nouns make one thing, you usually stress the first and let the second d
 
 Now say it out loud: “My credit card is in my backpack.”
 
+Practise free: spare-accent.vercel.app/day/25
+
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
 #AmericanEnglish #EnglishPronunciation #SpokenEnglish #LearnEnglish #IndianEnglish
@@ -542,6 +592,8 @@ comfortable = KUMFterbul
 It looks like four syllables, but most Americans say three. Every, chocolate and interesting shrink the same way.
 
 Now say it out loud: “Every chair here is comfortable.”
+
+Practise free: spare-accent.vercel.app/day/26
 
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
@@ -564,6 +616,8 @@ Stress the end of “thirteen” and say a clear T. Stress the start of “thirt
 
 Now say it out loud: “It’s thirty dollars, not thirteen.”
 
+Practise free: spare-accent.vercel.app/day/27
+
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
 #AmericanEnglish #EnglishPronunciation #SpokenEnglish #LearnEnglish #IndianEnglish
@@ -584,6 +638,8 @@ going to = GUHnuh
 In relaxed speech, “going to” before a verb shrinks to “gonna”. Say it this way, but write it in full.
 
 Now say it out loud: “I’m going to need a minute.”
+
+Practise free: spare-accent.vercel.app/day/28
 
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
@@ -606,6 +662,8 @@ For a yes or no question, let your voice climb at the end. For where, what and w
 
 Now say it out loud: “Where are you going? Are you coming back?”
 
+Practise free: spare-accent.vercel.app/day/29
+
 Your accent isn’t a mistake. This is an extra style you can switch on.
 
 #AmericanEnglish #EnglishPronunciation #SpokenEnglish #LearnEnglish #IndianEnglish
@@ -626,6 +684,8 @@ better late than never = BEHder LAYT thun NEHver
 Soft T, long A, a tiny “than”, and a V with your teeth on your lip. Put the weight on the big parts.
 
 Now say it out loud: “I’d better go, or I’ll be late for work.”
+
+Practise free: spare-accent.vercel.app/day/30
 
 Your accent isn’t a mistake. This is an extra style you can switch on.
 

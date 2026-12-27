@@ -4,7 +4,7 @@ import Voice from '../components/Voice.astro';
 import topics from '../data/speaking.json';
 const first = topics[0].items[0];
 ---
-<Base title="Speaking practice: say it better | Spare Accent" description="Thirty everyday sentences that often go wrong in spoken English. Say the better version, hear it and record yourself.">
+<Base title="Speaking practice: say it better | Spare Accent" description="Thirty everyday sentences that often go wrong in spoken English. Say the better version, hear it and record yourself." image="/og/speaking.png">
 <section class="wrap head">
 <div><h1>Say it better</h1>
 <p class="lead">Read the sentence, say a better version out loud, then check. Five topics, six sentences each.</p></div>
@@ -32,10 +32,12 @@ const first = topics[0].items[0];
 {topics.map((t) => <details><summary>{t.name}</summary>
 {t.kind === 'swap' && <p class="tip">These are normal in Indian English. Swap them only when you’re talking to someone who may not know them.</p>}
 <ul>{t.items.map((s) => <li><div><p class="was">{s.wrong}</p><p class="now">{s.right}</p></div><button class="btn line" type="button" data-play={`/media/m/speaking/${s.id}.m4a`} aria-label={`Hear: ${s.right}`}>Hear it</button></li>)}</ul></details>)}
+<p class="share"><button class="btn line" type="button" data-share="Fix and practise everyday English sentences, free.">Share this page</button></p>
 </div>
 </section>
 </Base>
 <script>
+import '../scripts/share.js';
 import topics from '../data/speaking.json';
 import { play } from '../scripts/clips.js';
 import { lab } from '../scripts/lab.js';
