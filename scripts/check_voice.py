@@ -3,12 +3,12 @@
 # dependencies = ["faster-whisper","numpy"]
 # ///
 """Transcribe the clips with Whisper and list the ones that were not understood as written.
-Usage: VOICE=m|f check_voice.py [days...], or check_voice.py speaking|talk for those pages"""
+Usage: VOICE=m|f check_voice.py [days...], or check_voice.py speaking|talk|kannada|casual for those pages"""
 import json, os, re, subprocess, sys
 import numpy as np
 from faster_whisper import WhisperModel
 root=os.path.abspath(os.path.join(os.path.dirname(__file__),".."))
-L=json.load(open(f"{root}/src/data/lessons.json")); SPEAK=sys.argv[1:] in (["speaking"],["talk"]); want=[] if SPEAK else [int(a) for a in sys.argv[1:]]; V=os.environ.get("VOICE","m")
+L=json.load(open(f"{root}/src/data/lessons.json")); SPEAK=sys.argv[1:] in (["speaking"],["talk"],["kannada"],["casual"]); want=[] if SPEAK else [int(a) for a in sys.argv[1:]]; V=os.environ.get("VOICE","m")
 m=WhisperModel("small",device="cpu",compute_type="int8",cpu_threads=3)
 def load(f):
     r=subprocess.run(["ffmpeg","-loglevel","error","-i",f,"-ar","16000","-ac","1","-f","f32le","-"],capture_output=True,check=True).stdout
@@ -16,7 +16,7 @@ def load(f):
 norm=lambda s:re.sub(r"[^a-z0-9 ]","",s.lower().replace("’","'").replace("-"," ")).split()
 if SPEAK:
     kind=sys.argv[1]; D=json.load(open(f"{root}/src/data/{kind}.json"))
-    if kind=="talk": clips=[(f"{c['id']}-{n}{w}",t) for c in D for n,l in enumerate(c["lines"],1) for w,t in zip("ab",l)]
+    if kind in ("talk","casual"): clips=[(f"{c['id']}-{n}{w}",t) for c in D for n,l in enumerate(c["lines"],1) for w,t in zip("ab",l)]
     else: clips=[(f"{s['id']}{k}",s["right"]) for t in D for s in t["items"] for k in ("","_slow")]
     for f,text in clips:
         got=" ".join(x.text.strip() for x in m.transcribe(load(f"{root}/public/media/{V}/{kind}/{f}.m4a"),language="en",beam_size=5)[0])

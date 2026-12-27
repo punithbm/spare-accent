@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import Voice from '../components/Voice.astro';
+import rounds from '../data/casual.json';
+---
+<Base title="Casual English: talk without overthinking | Spare Accent" description="Your work English is fine, but casual talk makes you freeze? Practise quick replies against a timer and learn to keep talking.">
+<section class="wrap head">
+<div><h1>Talk first, think later</h1>
+<p class="lead">For people whose work English is fine but who freeze in casual talk. Answer before you’re ready. Mistakes are allowed here, long silences aren’t.</p></div>
+<Voice />
+</section>
+<section class="navy">
+<div class="wrap">
+<h2>Quick replies</h2>
+<p class="sub">You hear a line and get six seconds to answer, any way you like. Then you hear one natural reply, and the next line comes.</p>
+<div class="board">
+<div class="topics" role="group" aria-label="Rounds">{rounds.map((r, i) => <button type="button" data-pick={r.id} aria-pressed={i === 0 ? 'true' : 'false'}>{r.name}</button>)}</div>
+<div class="card" data-card>
+<div class="ctl"><div class="row"><button class="btn" type="button" data-run>Start the round</button><button class="btn line" type="button" data-halt hidden>Stop</button></div>
+<p class="small" role="status" data-say>Or press any line to hear it.</p><div class="time"><i data-bar></i></div></div>
+{rounds.map((r, i) => <ol data-round={r.id} hidden={i !== 0}>{r.lines.map(([a, b, office], n) => <li>
+<button type="button" class="them" data-play={`/media/m/casual/${r.id}-${n + 1}a.m4a`}>{a}</button>
+<div class="reply"><p class="office"><b>Sounds like the office</b>{office}</p><p class="easy"><b>Sounds like a friend</b><button type="button" data-play={`/media/m/casual/${r.id}-${n + 1}b.m4a`}>{b}</button></p></div></li>)}</ol>)}
+</div>
+</div>
+</div>
+</section>
+<section class="white">
+<div class="wrap keep">
+<div>
+<h2>Keep talking</h2>
+<p class="lead">Tell the same story three times: 60 seconds, then 45, then 30. You know what to say by the second time, so the words come faster.</p>
+<ul><li>Don’t stop to fix mistakes.</li><li>Don’t translate in your head. Use the easy word you already have.</li><li>Stuck? Say one of these and carry on: <b>so, anyway</b>, <b>what I mean is</b>, <b>it’s kind of like</b>, <b>how do I put this</b>.</li></ul>
+</div>
+<div class="story">
+<p>Talk about</p><p class="topic" data-topic>the best meal you’ve had this year</p>
+<div class="time"><i data-storybar></i></div>
+<p class="clock" data-clock aria-hidden="true">60</p>
+<p class="small" role="status" data-tell>Round 1 of 3. Talk out loud until the time is up.</p>
+<div class="row"><button class="btn" type="button" data-go>Start 60 seconds</button><button class="btn line" type="button" data-new>New topic</button></div>
+</div>
+</div>
+</section>
+</Base>
+<script>
+import { play, stop } from '../scripts/clips.js';
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const say = $('[data-say]'), halt = $('[data-halt]'), go = $('[data-run]'), bar = $('[data-bar]'), card = $('[data-card]'), hint = say.textContent;
+const drain = (el, ms) => el.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: ms, fill: 'backwards' });
+
+// Quick replies
+let turn = 0, timer, wake, shrink;
+function end(text = hint) {
+  turn++; clearTimeout(timer); wake?.(); wake = null; shrink?.cancel(); stop();
+  card.classList.remove('live'); $$('.on, .heard').forEach((e) => e.classList.remove('on', 'heard')); halt.hidden = true; go.hidden = false; say.textContent = text;
+}
+const wait = (ms) => new Promise((ok) => { wake = ok; timer = setTimeout(ok, ms); });
+go.addEventListener('click', async () => {
+  end(); storyEnd(); const now = turn; card.classList.add('live'); go.hidden = true; halt.hidden = false; halt.focus({ preventScroll: true });
+  const hear = async (b) => { const ok = await play(b.dataset.play); if (now !== turn) return false; if (!ok) end('The sound didn’t load. Try once more.'); return ok; };
+  for (const li of $$('[data-round]:not([hidden]) li')) {
+    $$('.on').forEach((e) => e.classList.remove('on')); li.classList.add('on'); li.scrollIntoView({ block: 'nearest' });
+    const [a, b] = li.querySelectorAll('[data-play]');
+    say.textContent = 'Listen.'; if (!await hear(a)) return;
+    say.textContent = 'Talk now!'; shrink = drain(bar, 6000); await wait(6000); if (now !== turn) return;
+    li.classList.add('heard'); say.textContent = 'One way to say it.'; if (!await hear(b)) return;
+    await wait(900); if (now !== turn) return;
+  }
+  end('Done. Go again and answer faster.'); go.focus({ preventScroll: true });
+});
+halt.addEventListener('click', () => { end(); go.focus({ preventScroll: true }); });
+// Capture, so the round is over before the pressed line starts to play.
+$$('li [data-play], [data-voice]').forEach((b) => b.addEventListener('click', () => end(), { capture: true }));
+$$('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+  end(); $$('[data-pick]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  $$('[data-round]').forEach((r) => { r.hidden = r.dataset.round !== b.dataset.pick; }); card.scrollIntoView({ block: 'nearest' });
+}));
+
+// Keep talking
+const topics = ['the best meal you’ve had this year', 'your last weekend', 'a trip that went wrong', 'a friend you’ve known for years', 'the street you grew up on', 'a show or movie you’d recommend', 'something that annoyed you this week', 'what you’d do with a month off', 'the worst job you’ve done', 'how you learned to drive, or why you haven’t'];
+const secs = [60, 45, 30], tell = $('[data-tell]'), clock = $('[data-clock]'), begin = $('[data-go]'), sbar = $('[data-storybar]');
+let topic = 0, round = 0, tick = null, sand;
+const ready = () => { clock.textContent = secs[round]; begin.textContent = `Start ${secs[round]} seconds`; };
+function storyEnd() { if (!tick) return; clearInterval(tick); tick = null; sand?.cancel(); tell.textContent = `Stopped. Round ${round + 1} of 3 is ready when you are.`; ready(); }
+begin.addEventListener('click', () => {
+  if (tick) return storyEnd();
+  end(); const until = Date.now() + secs[round] * 1000; sand = drain(sbar, secs[round] * 1000);
+  begin.textContent = 'Stop'; tell.textContent = `Round ${round + 1} of 3. Keep talking.`;
+  tick = setInterval(() => {
+    const left = Math.max(0, Math.ceil((until - Date.now()) / 1000)); clock.textContent = left;
+    if (left) return;
+    clearInterval(tick); tick = null; round = (round + 1) % 3; ready();
+    tell.textContent = round ? `Time. Now tell the same story in ${secs[round]} seconds.` : 'All three done. Pick a new topic, or tell this one to a friend.';
+  }, 200);
+});
+$('[data-new]').addEventListener('click', () => { storyEnd(); round = 0; topic = (topic + 1) % topics.length; $('[data-topic]').textContent = topics[topic]; tell.textContent = 'Round 1 of 3. Talk out loud until the time is up.'; ready(); });
+$$('[data-play]').forEach((b) => b.addEventListener('click', storyEnd));
+</script>
+<style>
+.sub { margin: 8px 0 32px; max-width: 38em; color: var(--haze) } .card { gap: 12px }
+.ctl { position: sticky; top: 0; z-index: 1; background: #fff; padding: 12px 0; margin-top: -12px } .ctl .small { margin: 8px 0; min-height: 1.5em; font-weight: 700 }
+.time { height: 10px; border-radius: 9px; background: var(--mist); overflow: hidden } .time i { display: block; height: 100%; background: var(--red); transform: scaleX(0); transform-origin: left }
+ol, ul { margin: 0; padding: 0; list-style: none } ol li { padding: 18px 12px; margin: 0 -12px; scroll-margin: 150px 0 24px } ol li + li { border-top: 2px solid var(--mist) } .on { background: var(--mist) }
+li button { border: 0; background: none; padding: 8px 0; min-height: 44px; text-align: left; font-weight: 700; line-height: 1.3 } li button:hover { color: var(--red) } .them { font-size: 22px }
+.office { color: var(--grey) } .office b, .easy b { display: block; font-size: 14px; font-weight: 600; color: var(--grey) } .easy { margin-top: 10px } .easy button { font-size: 20px; color: var(--red); padding-top: 2px } .easy button:hover { color: var(--ink) }
+.live li:not(.heard) .reply { visibility: hidden }
+.keep { display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: center } .keep > div { flex: 1 1 400px; min-width: 0 } .keep .lead { margin: 12px 0 24px } ul li { padding-left: 22px; position: relative; margin-top: 10px; max-width: 36em } ul li::before { content: ''; position: absolute; left: 0; top: 9px; width: 9px; height: 9px; border-radius: 9px; background: var(--red) }
+.story { background: var(--sun); border-radius: 28px; padding: clamp(24px, 4vw, 44px) } .topic { font-size: clamp(26px, 3.2vw, 36px); font-weight: 800; line-height: 1.15; margin-bottom: 22px; min-height: 2.3em } .story .time { background: #fff } .clock { font-size: 72px; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums } .story .small { margin-bottom: 20px; font-weight: 600 }
+</style>

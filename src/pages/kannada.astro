@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import Voice from '../components/Voice.astro';
+import topics from '../data/kannada.json';
+const first = topics[0].items[0];
+const rules = [
+  { t: 'ಕ್ರಿಯಾಪದ ಮಧ್ಯದಲ್ಲಿ ಬರುತ್ತದೆ', kn: ['ನಾನು', 'ಕಾಫಿ', 'ಕುಡಿಯುತ್ತೇನೆ'], en: ['I', 'drink', 'coffee'], hot: [2, 1], p: 'ಕನ್ನಡದಲ್ಲಿ ಕ್ರಿಯಾಪದ ಸಾಮಾನ್ಯವಾಗಿ ಕೊನೆಗೆ ಬರುತ್ತದೆ. ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಅದು “ಯಾರು” ಮತ್ತು “ಏನು” ಇವುಗಳ ಮಧ್ಯೆ ಬರುತ್ತದೆ.' },
+  { t: 'am, is, are ಬಿಡಬೇಡಿ', kn: ['ಇದು', 'ನನ್ನ ಮನೆ'], en: ['This', 'is', 'my house'], hot: [-1, 1], p: 'ಕನ್ನಡದಲ್ಲಿ ಇಂಥ ವಾಕ್ಯಕ್ಕೆ ಈ ಪದ ಬೇಕಿಲ್ಲ. ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಬೇಕು: I am, you are, this is.' },
+  { t: 'ಪ್ರಶ್ನೆಯ ಪದ ಮೊದಲು', kn: ['ನೀವು', 'ಎಲ್ಲಿ', 'ಇದ್ದೀರಿ?'], en: ['Where', 'are', 'you?'], hot: [1, 0], p: 'Where, what, when, why, how ಇರುವ ಪ್ರಶ್ನೆಗಳಲ್ಲಿ ಆ ಪದ ಸಾಮಾನ್ಯವಾಗಿ ಮೊದಲು ಬರುತ್ತದೆ.' },
+  { t: 'ಕೊನೆಯಲ್ಲಿ “ಉ” ಸೇರಿಸಬೇಡಿ', kn: ['ಬಸ್ಸು', 'ಕಾರು'], en: ['bus', 'car'], hot: [-1, -1], p: 'bus, car ತರಹದ ಪದಗಳ ಕೊನೆಗೆ “ಉ” ಸೇರಿಸಬೇಡಿ. “ಬಸ್ಸು” ಅಲ್ಲ, “ಬಸ್”.' },
+];
+---
+<Base title="ಕನ್ನಡದಿಂದ ಇಂಗ್ಲಿಷ್: English for Kannada speakers | Spare Accent" description="ಕನ್ನಡ ಮಾತನಾಡುವವರಿಗೆ ಸುಲಭ ಇಂಗ್ಲಿಷ್. 36 everyday English sentences for Kannada speakers, with audio and Kannada script.">
+<div class="kn" lang="kn">
+<section class="wrap head">
+<div><p class="for" lang="en">For Kannada speakers starting English</p><h1>ಇಂಗ್ಲಿಷ್ ಮಾತನಾಡಲು ಶುರು ಮಾಡಿ</h1>
+<p class="lead">ಕನ್ನಡದಲ್ಲಿ ಓದಿ, ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಕೇಳಿ, ಜೋರಾಗಿ ಹೇಳಿ. ದಿನಕ್ಕೆ ಆರು ವಾಕ್ಯ ಸಾಕು.</p></div>
+<div lang="en" style="min-width: 0; max-width: 100%"><Voice /></div>
+</section>
+<section class="navy">
+<div class="wrap board">
+<div class="topics" role="group" aria-label="ವಿಷಯಗಳು">{topics.map((t, i) => <button type="button" data-topic={i} aria-pressed={i === 0 ? 'true' : 'false'}><span>{t.name}</span><small>0 / {t.items.length}</small></button>)}</div>
+<div class="card" data-lab>
+<label><input type="checkbox" data-hide> ಇಂಗ್ಲಿಷ್ ಮರೆಮಾಡಿ, ನಾನೇ ಹೇಳುತ್ತೇನೆ</label>
+<p class="ask" data-kn tabindex="-1">{first.kn}</p>
+<button class="btn" type="button" data-show hidden>ಉತ್ತರ ನೋಡಿ</button>
+<div data-answer>
+<p class="right" data-en lang="en">{first.right}</p><p class="plain" data-sound>{first.say}</p>
+<div class="row"><button class="btn" type="button" data-play="/media/m/kannada/1.m4a">ಕೇಳಿ</button><button class="btn line" type="button" data-play="/media/m/kannada/1_slow.m4a">ನಿಧಾನವಾಗಿ</button><button class="btn line" type="button" data-rec>ರೆಕಾರ್ಡ್ ಮಾಡಿ</button><button class="btn line" type="button" data-both disabled>ಎರಡೂ ಕೇಳಿ</button><button class="btn line" type="button" data-mine disabled>ನನ್ನದು ಮಾತ್ರ</button></div>
+<p class="small" role="status" data-note>ನಿಮ್ಮ ಧ್ವನಿ ರೆಕಾರ್ಡ್ ಮಾಡಿ, ಹೋಲಿಸಿ ನೋಡಿ. ಅದು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.</p>
+</div>
+<div><button class="btn sun" type="button" data-next>ಮುಂದಿನ ವಾಕ್ಯ</button></div>
+</div>
+</div>
+</section>
+<section class="white">
+<div class="wrap">
+<h2>ಈ ನಾಲ್ಕು ನೆನಪಿಡಿ</h2>
+<div class="rules">{rules.map((r) => <div><h3>{r.t}</h3>
+<p class="words">{r.kn.map((w, i) => <Fragment><span class:list={[i === r.hot[0] && 'hot']}>{w}</span>{' '}</Fragment>)}</p>
+<p class="words en" lang="en">{r.en.map((w, i) => <Fragment><span class:list={[i === r.hot[1] && 'hot']}>{w}</span>{' '}</Fragment>)}</p>
+<p>{r.p}</p></div>)}</div>
+<p class="small more">ಕನ್ನಡ ಲಿಪಿಯಲ್ಲಿರುವ ಉಚ್ಚಾರಣೆ ಅಂದಾಜು ಮಾತ್ರ. ಸರಿಯಾದ ಧ್ವನಿಗಾಗಿ “ಕೇಳಿ” ಒತ್ತಿ.</p>
+<div class="row"><a class="btn" href="/conversations">ಮುಂದೆ: ಸಂಭಾಷಣೆ ಅಭ್ಯಾಸ</a><a class="btn line" href="/speaking">ವಾಕ್ಯ ಸರಿಪಡಿಸಿ</a></div>
+</div>
+</section>
+</div>
+</Base>
+<script>
+import topics from '../data/kannada.json';
+import { play } from '../scripts/clips.js';
+import { lab } from '../scripts/lab.js';
+const KEY = 'spare-accent-kannada', $ = (s) => document.querySelector(s);
+const buttons = [...document.querySelectorAll('[data-topic]')], clips = [...document.querySelectorAll('[data-lab] [data-play]')], hide = $('[data-hide]');
+let seen = new Set(), t = 0, i = 0;
+try { const a = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(a)) seen = new Set(a); } catch { /* private mode */ }
+const item = () => topics[t].items[i], src = () => `/media/m/kannada/${item().id}.m4a`;
+const rec = lab($('[data-lab]'), src, 'ಆಯಿತು. ಎರಡನ್ನೂ ಕೇಳಿ, ಹೋಲಿಸಿ ನೋಡಿ.', {
+  rec: 'ರೆಕಾರ್ಡ್ ಮಾಡಿ', stop: 'ನಿಲ್ಲಿಸಿ', again: 'ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ', now: 'ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ. ವಾಕ್ಯ ಹೇಳಿ, ನಂತರ “ನಿಲ್ಲಿಸಿ” ಒತ್ತಿ.',
+  old: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ರೆಕಾರ್ಡ್ ಆಗುವುದಿಲ್ಲ. Chrome ಅಥವಾ Safari ಬಳಸಿ.', none: 'ಈ ಸಾಧನದಲ್ಲಿ ಮೈಕ್ ಸಿಗಲಿಲ್ಲ.',
+  block: 'ಮೈಕ್‌ಗೆ ಅನುಮತಿ ಇಲ್ಲ. ಬ್ರೌಸರ್ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಅನುಮತಿ ಕೊಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', empty: 'ಏನೂ ರೆಕಾರ್ಡ್ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', fail: 'ರೆಕಾರ್ಡ್ ಶುರುವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
+});
+const open = (n) => Math.max(0, topics[n].items.findIndex((s) => !seen.has(s.id)));
+const counts = () => buttons.forEach((b, n) => { b.querySelector('small').textContent = `${topics[n].items.filter((s) => seen.has(s.id)).length} / ${topics[n].items.length}`; });
+const mark = () => { seen.add(item().id); try { localStorage.setItem(KEY, JSON.stringify([...seen])); } catch { /* private mode */ } counts(); };
+const reveal = (on) => { $('[data-answer]').hidden = !on; $('[data-show]').hidden = on; };
+function show(nt, ni) {
+  t = nt; i = ni; const s = item();
+  buttons.forEach((b, n) => b.setAttribute('aria-pressed', String(n === t)));
+  $('[data-kn]').textContent = s.kn; $('[data-en]').textContent = s.right; $('[data-sound]').textContent = s.say;
+  clips[0].dataset.play = src(); clips[1].dataset.play = src().replace('.m4a', '_slow.m4a');
+  $('[data-next]').textContent = i < topics[t].items.length - 1 ? 'ಮುಂದಿನ ವಾಕ್ಯ' : 'ಮುಂದಿನ ವಿಷಯ';
+  rec.reset(); reveal(!hide.checked);
+}
+buttons.forEach((b, n) => b.addEventListener('click', () => { show(n, open(n)); $('[data-lab]').scrollIntoView({ block: 'nearest' }); }));
+hide.addEventListener('change', () => { rec.reset(); reveal(!hide.checked); });
+clips.forEach((b) => b.addEventListener('click', mark));
+$('[data-show]').addEventListener('click', () => { reveal(true); mark(); clips[0].focus({ preventScroll: true }); play(src()); });
+$('[data-next]').addEventListener('click', () => {
+  if (i < topics[t].items.length - 1) show(t, i + 1); else { const n = (t + 1) % topics.length; show(n, open(n)); }
+  $('[data-kn]').focus({ preventScroll: true }); $('[data-lab]').scrollIntoView({ block: 'nearest' });
+  if (!hide.checked) { mark(); play(src()); }
+});
+counts(); const at = Math.max(0, topics.findIndex((x) => x.items.some((s) => !seen.has(s.id)))); show(at, open(at));
+</script>
+<style>
+.kn { font-family: 'Rethink Sans Variable', 'Noto Sans Kannada', 'Kannada Sangam MN', 'Nirmala UI', Tunga, system-ui, sans-serif }
+/* Kannada letters stack above and below the line and must not be squeezed together. */
+h1, h2 { letter-spacing: 0; line-height: 1.3 } h1 { font-size: clamp(28px, 5vw, 58px) } .kn { overflow-wrap: anywhere } .for { font-weight: 700 }
+.lead, .small { line-height: 1.6 } .topics button { line-height: 1.5 }
+label { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 600; cursor: pointer } input { width: 22px; height: 22px; flex: none; accent-color: var(--ink) }
+.ask { font-size: clamp(24px, 3vw, 34px); font-weight: 700; line-height: 1.45 } .ask:focus { outline: none } .card { gap: 20px } .card > .btn { align-self: flex-start }
+.right { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; line-height: 1.15; color: var(--red); text-wrap: balance } .card .plain { margin: 10px 0 24px; line-height: 1.5 } .card .small { margin-top: 16px; color: var(--grey) }
+.rules { margin: 28px 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)) } .rules > div { background: var(--mist); border-radius: 20px; padding: 22px }
+h3 { margin: 0 0 14px; font-size: 20px; line-height: 1.4 } .words { font-size: 21px; font-weight: 700; line-height: 1.5 } .en { margin-bottom: 14px; font-size: 24px } .hot { color: var(--red) } .more { margin-bottom: 20px }
+</style>

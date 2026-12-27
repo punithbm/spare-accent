@@ -21,7 +21,7 @@ Listen to every clip before posting. Whisper catches wrong words, not a slightly
 
 ## Change the speaking and conversation pages
 
-Edit `src/data/speaking.json`, then for sentence 4 run `uv run scripts/speaking.py speaking 4` with `VOICE=m` and again with `VOICE=f`. `pnpm check-voice speaking` listens back. Conversations work the same way with `src/data/talk.json` and `talk` in place of `speaking`.
+Edit `src/data/speaking.json`, then for sentence 4 run `uv run scripts/speaking.py speaking 4` with `VOICE=m` and again with `VOICE=f`. `pnpm check-voice speaking` listens back. Conversations work the same way with `src/data/talk.json` and `talk` in place of `speaking`, and so do `kannada` and `casual`. Have a Kannada speaker read any change to `kannada.json`.
 
 ## Post
 

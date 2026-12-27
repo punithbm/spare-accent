@@ -23,7 +23,7 @@ p { margin: 0 }
 .bar { padding-block: 20px; display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center }
 .brand { font-size: 22px; font-weight: 800; flex-grow: 1; text-decoration: none }
 nav { display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: 600 } nav a { padding: 10px 0; text-decoration: none }
-@media (max-width: 480px) { .bar nav { gap: 4px 16px; font-size: 15px } }
+@media (max-width: 480px) { .bar nav { gap: 0 10px; font-size: 14px } }
 .foot h2 { margin-bottom: 12px } .foot .lead { margin-bottom: 28px } .foot .small { margin-top: 16px } .foot { padding-bottom: 32px }
 .end { margin-top: 64px; padding-top: 20px; border-top: 2px solid var(--ink); font-weight: 600; display: flex; flex-wrap: wrap; gap: 4px 32px; justify-content: space-between }
 .plain { font-size: 22px; font-weight: 600; color: var(--grey) }
@@ -37,7 +37,7 @@ nav { display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: 600 } nav a { 
 .say { border-top: 2px solid var(--mist); padding-top: 22px } .say b { font-weight: 600; color: var(--grey) } .say p { font-size: 26px; line-height: 1.25; font-weight: 700 }
 /* Speaking and conversation pages */
 .head { padding-top: 24px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: end; justify-content: space-between } .head > div:first-child { flex: 1 1 440px; min-width: 0 } .head .lead { margin-top: 16px }
-.head > .voice.voice { margin: 0 }
+.head .voice.voice { margin: 0 }
 .board { display: flex; flex-wrap: wrap; gap: 24px 48px }
 .topics { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column }
 .topics button { min-height: 56px; padding: 12px 18px; border: 0; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; gap: 16px; text-align: left; font-size: 18px; font-weight: 700; background: none; color: #fff } .topics small { flex: none; font-size: 15px; font-weight: 500 }
@@ -45,3 +45,4 @@ nav { display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: 600 } nav a { 
 .board .card { flex: 2 1 420px; min-width: 0; background: #fff; color: var(--ink); border-radius: 28px; padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; gap: 28px; min-height: 400px }
 @media (max-width: 800px) { .head { padding-bottom: 28px } .board { padding-top: 28px } .board .card { order: -1; flex-basis: 100%; min-height: 0 } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+.white .btn.sun:focus-visible { outline-color: var(--red) }

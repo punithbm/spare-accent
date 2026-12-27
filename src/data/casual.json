@@ -1,0 +1,146 @@
+[
+ {
+  "id": 1,
+  "name": "Catching up",
+  "lines": [
+   [
+    "Hey, how’s it going?",
+    "Pretty good! How about you?",
+    "I am doing well, thank you for asking."
+   ],
+   [
+    "Long time no see!",
+    "I know, it’s been forever! What have you been up to?",
+    "Yes, we have not met for a long time."
+   ],
+   [
+    "What’s new with you?",
+    "Not much, just work. Oh, and I started running.",
+    "There are no major updates from my side."
+   ],
+   [
+    "Did you do anything fun this weekend?",
+    "Not really. I just stayed in and watched a movie.",
+    "I did not have any specific plans."
+   ],
+   [
+    "You look tired. Everything okay?",
+    "Yeah, I just didn’t sleep much. I’m fine.",
+    "I could not get adequate sleep."
+   ],
+   [
+    "I’ve got to go. See you later!",
+    "Okay, see you! Take care.",
+    "Sure, we will connect later."
+   ]
+  ]
+ },
+ {
+  "id": 2,
+  "name": "Making plans",
+  "lines": [
+   [
+    "Do you want to grab lunch?",
+    "Sure, I’m starving. Where do you want to go?",
+    "Yes, we can proceed for lunch."
+   ],
+   [
+    "Are you free on Saturday?",
+    "I think so. Why, what’s up?",
+    "Let me check my availability and get back to you."
+   ],
+   [
+    "We’re going to a movie tonight. Want to come?",
+    "I’d love to, but I’m really tired. Next time?",
+    "I will not be able to attend."
+   ],
+   [
+    "What do you feel like eating?",
+    "I’m up for anything. You pick.",
+    "I do not have any particular preference."
+   ],
+   [
+    "I’m running ten minutes late. Sorry!",
+    "No worries. Take your time.",
+    "That is not an issue."
+   ],
+   [
+    "Should we get a cab or walk?",
+    "Let’s just walk. It’s nice out.",
+    "I would suggest that we walk."
+   ]
+  ]
+ },
+ {
+  "id": 3,
+  "name": "Reacting",
+  "lines": [
+   [
+    "I got the job!",
+    "No way! That’s amazing. Congratulations!",
+    "Congratulations on your achievement."
+   ],
+   [
+    "My phone died in the middle of the trip.",
+    "Oh no, that’s the worst. What did you do?",
+    "That is unfortunate."
+   ],
+   [
+    "Guess who I ran into today.",
+    "No idea. Who was it?",
+    "Please let me know who it was."
+   ],
+   [
+    "I think I failed my driving test.",
+    "Oh, that’s too bad. You’ll get it next time.",
+    "I am sorry to hear that. You can attempt it again."
+   ],
+   [
+    "This is the best pizza in the city.",
+    "Really? Is it that good? I have to try it.",
+    "I have not had the opportunity to try it."
+   ],
+   [
+    "I can’t believe it’s Monday already.",
+    "I know, right? The weekend went so fast.",
+    "Yes, the weekend is over."
+   ]
+  ]
+ },
+ {
+  "id": 4,
+  "name": "Opinions",
+  "lines": [
+   [
+    "What did you think of the movie?",
+    "Honestly, it was kind of slow. But the ending was great.",
+    "The movie was good, but it had some issues."
+   ],
+   [
+    "Coffee or tea?",
+    "Coffee, every time. I can’t start my day without it.",
+    "I prefer coffee."
+   ],
+   [
+    "Would you rather live in a big city or a small town?",
+    "Probably a small town. I’m so done with traffic.",
+    "In my opinion, a small town is preferable."
+   ],
+   [
+    "Do you like your neighborhood?",
+    "Yeah, I do. It’s a bit loud, but the food is great.",
+    "Yes, it is a good locality."
+   ],
+   [
+    "Is the new restaurant any good?",
+    "It’s okay. A little overpriced, if you ask me.",
+    "It is satisfactory, but the cost is high."
+   ],
+   [
+    "What do you do to relax?",
+    "I usually just put on some music and cook something.",
+    "In my free time, I listen to music."
+   ]
+  ]
+ }
+]

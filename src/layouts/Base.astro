@@ -32,7 +32,9 @@ const social = site.instagram || site.youtube;
 <a href="/lessons">Lessons</a>
 <a href="/speaking">Speaking</a>
 <a href="/conversations">Conversations</a>
-<a href="#follow">{social ? 'Follow' : 'Reminder'}</a>
+<a href="/casual">Casual</a>
+<a href="/kannada" lang="kn">ಕನ್ನಡ</a>
+{social && <a href="#follow">Follow</a>}
 </nav>
 </header>
 <main id="main"><slot /></main>
