@@ -75,9 +75,13 @@ const heads = await p.evaluate(async () => { const map = await (await fetch('/si
     if (path.startsWith('/day/') && !g.some((x) => x['@type'] === 'VideoObject')) out.push(`${path} video data`); } return out; });
 ok(`search details on every page ${heads}`, !heads.length);
 ok('llms.txt is served', await p.evaluate(async () => (await (await fetch('/llms.txt')).text()).startsWith('# Spare Accent')));
-const talk = await p.evaluate(async () => { const miss = []; for (const v of ['m', 'f']) for (let n = 1; n <= 30; n++) for (const f of [`speaking/${n}.m4a`, `speaking/${n}_slow.m4a`, ...(n <= 24 ? ['a', 'b'].flatMap((k) => [`talk/${Math.ceil(n / 4)}-${(n - 1) % 4 + 1}${k}.m4a`, `casual/${Math.ceil(n / 6)}-${(n - 1) % 6 + 1}${k}.m4a`]) : []), ...[n, n + 30, n + 60, n + 66].flatMap((k) => [`kannada/${k}.m4a`, `kannada/${k}_slow.m4a`])]) { const r = await fetch(`/media/${v}/${f}`, { method: 'HEAD' }); if (!r.ok || /html/.test(r.headers.get('content-type'))) miss.push(`${v}/${f}`); } return miss; });
+// HEAD every file, eight at a time.
+const missing = (list) => p.evaluate(async (list) => { const miss = []; await Promise.all(Array.from({ length: 8 }, async () => { for (let f; (f = list.pop()); ) { const r = await fetch(`/media/${f}`, { method: 'HEAD' }); if (!r.ok || /html/.test(r.headers.get('content-type'))) miss.push(f); } })); return miss; }, list);
+const nums = (n) => Array.from({ length: n }, (_, k) => k + 1), both = (list) => ['m', 'f'].flatMap((v) => list.map((f) => `${v}/${f}`));
+const talk = await missing(both([...nums(30).flatMap((n) => [`speaking/${n}`, `speaking/${n}_slow`]), ...nums(96).flatMap((n) => [`kannada/${n}`, `kannada/${n}_slow`]),
+  ...nums(24).flatMap((n) => ['a', 'b'].flatMap((k) => [`talk/${Math.ceil(n / 4)}-${(n - 1) % 4 + 1}${k}`, `casual/${Math.ceil(n / 6)}-${(n - 1) % 6 + 1}${k}`]))].map((f) => `${f}.m4a`)));
 ok(`all speaking and conversation clips served ${talk.slice(0, 5)}`, !talk.length);
-const files = await p.evaluate(async () => { const miss = []; for (const v of ['m', 'f']) for (let n = 1; n <= 30; n++) for (const f of ['video.mp4', 'poster.jpg', 'captions.vtt', 'word.m4a', 'word_slow.m4a', 'line.m4a', 'line_slow.m4a']) { const r = await fetch(`/media/${v}/${n}/${f}`, { method: 'HEAD' }); if (!r.ok || /html/.test(r.headers.get('content-type'))) miss.push(`${v}/${n}/${f}`); } return miss; });
+const files = await missing(both(nums(30).flatMap((n) => ['video.mp4', 'poster.jpg', 'captions.vtt', 'word.m4a', 'word_slow.m4a', 'line.m4a', 'line_slow.m4a'].map((f) => `${n}/${f}`))));
 ok(`all media served ${files.slice(0, 5)}`, !files.length);
 await Promise.all([320, 360, 390, 768, 1280].map(async (w) => { const p = await b.newPage(); p.on('pageerror', (e) => errors.push(e.message)); await p.setViewport({ width: w, height: 844 });
   for (const u of ['/', '/lessons', '/speaking', '/conversations', '/casual', '/kannada', '/day/3', '/day/7', '/day/24']) { await p.goto(base + u, { waitUntil: 'load' });
