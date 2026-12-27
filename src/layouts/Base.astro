@@ -2,7 +2,8 @@
 import '@fontsource-variable/rethink-sans';
 import '../styles.css';
 import site from '../data/site.json';
-const { title, description, image = '/og.png', noindex = false, lang = 'en', alt = 'Spare Accent: free spoken English practice', data = [] } = Astro.props;
+const { title, description, image = '/og.png', noindex = false, lang = 'en', alt = 'Spare Accent: free spoken English practice', data = [], manifest = '/manifest.webmanifest' } = Astro.props;
+const kn = lang === 'kn';
 const url = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site);
 // What the page is, for search engines and AI assistants.
 const org = { '@type': 'Organization', '@id': `${Astro.site}#org`, name: 'Spare Accent', url: Astro.site, logo: new URL('/icon-512.png', Astro.site), ...((site.instagram || site.youtube) && { sameAs: [site.instagram, site.youtube].filter(Boolean) }) };
@@ -31,24 +32,31 @@ const social = site.instagram || site.youtube;
 <meta name="theme-color" content="#FFC21A">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-180.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href={manifest}>
 {!noindex && <script is:inline type="application/ld+json" set:html={graph} />}
 </head>
 <body>
-<a class="skip" href="#main">Skip to the lesson</a>
+<a class="skip" href="#main">{kn ? 'ಪಾಠಕ್ಕೆ ಹೋಗಿ' : 'Skip to the lesson'}</a>
 <header class="wrap bar" lang="en">
 <a class="brand" href="/">Spare Accent</a>
-<nav aria-label="Main">
+{kn ? <a class="other" href="/">All pages</a> : <nav aria-label="Main">
 <a href="/lessons">Lessons</a>
 <a href="/speaking">Speaking</a>
 <a href="/conversations">Conversations</a>
 <a href="/casual">Casual</a>
 <a href="/kannada" lang="kn">ಕನ್ನಡ</a>
 {social && <a href="#follow">Follow</a>}
-</nav>
+</nav>}
 </header>
 <main id="main"><slot /></main>
-<footer id="follow" lang="en">
+{kn ? <footer id="follow">
+<div class="wrap foot">
+<h2>ಪ್ರತಿದಿನ ನೆನಪಿಸಬೇಕೇ?</h2>
+<p class="lead">ಬೆಳಿಗ್ಗೆ 8 ಗಂಟೆಗೆ ನಿಮ್ಮ ಫೋನ್ ನೆನಪಿಸುತ್ತದೆ. ಸಮಯ ಬದಲಿಸಬಹುದು.</p>
+<div class="row"><a class="btn" data-gcal href="/kannada">Google Calendar ನಲ್ಲಿ ನೆನಪಿಸಿ</a><button class="btn line" type="button" data-ics>ಬೇರೆ ಕ್ಯಾಲೆಂಡರ್</button></div>
+<div class="end"><span lang="en">Spare Accent. Made in Bangalore.</span><span>ಇದು ಕಂಪ್ಯೂಟರ್ ಧ್ವನಿ. ನಿಮ್ಮ ರೆಕಾರ್ಡಿಂಗ್ ಎಲ್ಲಿಗೂ ಹೋಗುವುದಿಲ್ಲ.</span></div>
+</div>
+</footer> : <footer id="follow">
 <div class="wrap foot">
 <h2>Get tomorrow’s minute</h2>
 <p class="lead">One video a day for thirty days. Free, with no sign-up.</p>
@@ -61,14 +69,15 @@ const social = site.instagram || site.youtube;
 <p class="small">The reminder is set for 8 am every day for thirty days, starting tomorrow. You can change the time in your calendar.</p>
 <div class="end"><span>Spare Accent. Made in Bangalore.</span><span>The voice is AI-generated. Your recordings never leave your device.</span></div>
 </div>
-</footer>
+</footer>}
 <script>
 // Reminders are made in the browser, so there is no list of people to keep.
 const start = new Date(); start.setDate(start.getDate() + 1);
 const p = (n) => String(n).padStart(2, '0');
 const day = `${start.getFullYear()}${p(start.getMonth() + 1)}${p(start.getDate())}`;
 const from = `${day}T080000`, to = `${day}T080500`, rule = 'RRULE:FREQ=DAILY;COUNT=30';
-const link = `${location.origin}/today`, title = 'Spare Accent: one minute of practice';
+const kn = document.documentElement.lang === 'kn';
+const link = `${location.origin}${kn ? '/kannada' : '/today'}`, title = kn ? 'ಇಂಗ್ಲಿಷ್ ಕಲಿಯೋಣ' : 'Spare Accent: one minute of practice';
 const g = document.querySelector('[data-gcal]');
 g.href = `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: title, details: link, dates: `${from}/${to}`, recur: rule })}`;
 g.target = '_blank'; g.rel = 'noopener';

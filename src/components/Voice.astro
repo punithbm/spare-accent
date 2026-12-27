@@ -1,5 +1,8 @@
-<div class="voice" role="group" aria-label="Voice">
-<button type="button" data-voice="m" aria-pressed="true">Male voice</button><button type="button" data-voice="f" aria-pressed="false">Female voice</button>
+---
+const { m = 'Male voice', f = 'Female voice', label = 'Voice' } = Astro.props;
+---
+<div class="voice" role="group" aria-label={label}>
+<button type="button" data-voice="m" aria-pressed="true">{m}</button><button type="button" data-voice="f" aria-pressed="false">{f}</button>
 </div>
 <script>
 import { voice, choose } from '../scripts/voice.js';

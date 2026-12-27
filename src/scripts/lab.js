@@ -46,7 +46,7 @@ export function lab(root, line, got, words = EN) {
   for (const b of document.querySelectorAll('[data-play], [data-both], [data-mine], .play')) b.addEventListener('click', finish);
   mine.addEventListener('click', () => play(url));
   both.addEventListener('click', async () => { if (await play(line())) play(url); });
-  return { reset() {
+  return { finish, reset() {
     turn++; clearTimeout(timer); finish(); stop();
     if (url) URL.revokeObjectURL(url);
     url = null; both.disabled = mine.disabled = true; rec.textContent = words.rec; note.textContent = hint;

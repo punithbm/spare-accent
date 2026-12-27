@@ -12,7 +12,7 @@ export const GET = ({ site }) => { const u = (p) => new URL(p, site).href; retur
 - [Fix everyday sentences](${u('/speaking')}): ${speaking.flatMap((t) => t.items).length} sentences that often go wrong, with the natural version, the reason and audio
 - [Conversations](${u('/conversations')}): role-plays for a job interview, team call, small talk, coffee shop, phone call and polite disagreement
 - [Casual talk](${u('/casual')}): timed quick replies and a "keep talking" drill for people who are fluent at work but freeze in casual talk
-- [English for Kannada speakers](${u('/kannada')}): ${kannada.flatMap((t) => t.items).length} beginner sentences in Kannada and English, with audio
+- [English for Kannada speakers](${u('/kannada')}): ${kannada.flatMap((t) => t.items).length} words, phrases and sentences for complete beginners in three levels, explained in Kannada, with audio and a listening game
 
 ## Pronunciation lessons
 

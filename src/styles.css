@@ -2,6 +2,8 @@
 * { box-sizing: border-box }
 html { scroll-behavior: smooth }
 body { margin: 0; background: var(--sun); color: var(--ink); font: 17px/1.5 'Rethink Sans Variable', system-ui, sans-serif; overflow-x: clip }
+:lang(kn) { font-family: 'Rethink Sans Variable', 'Noto Sans Kannada', 'Kannada Sangam MN', 'Nirmala UI', Tunga, system-ui, sans-serif } footer:lang(kn) h2 { letter-spacing: 0; line-height: 1.35 }
+.other { font-weight: 600; padding: 10px 0 }
 a { color: inherit } a:hover { color: var(--red) }
 button { font: inherit; color: inherit; cursor: pointer }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px }

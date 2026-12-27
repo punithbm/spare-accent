@@ -14,12 +14,12 @@ KIND=sys.argv[1]; T=json.load(open(f"{root}/src/data/{KIND}.json")); want=[int(a
 V=os.environ.get("VOICE","m"); O={"m":"f","f":"m"}[V]; NAME={"m":"am_fenrir","f":"af_heart"}
 out=f"{root}/public/media/{V}/{KIND}"; os.makedirs(out,exist_ok=True)
 if KIND in ("talk","casual"): jobs=[(c["id"],f"{c['id']}-{n}{w}",t,v,False) for c in T for n,l in enumerate(c["lines"],1) for w,t,v in (("a",l[0],O),("b",l[1],V))]
-else: jobs=[(s["id"],str(s["id"]),s["right"],V,True) for t in T for s in t["items"]]
+else: jobs=[(s["id"],str(s["id"]),s.get("speak",s["right"]),V,True) for t in T for s in t["items"]]
 pipe=KPipeline(lang_code="a",repo_id="hexgrad/Kokoro-82M")
 with tempfile.TemporaryDirectory() as tmp:
     for i,name,text,v,slow in jobs:
         if want and i not in want: continue
-        r=list(pipe(text.replace("’","'").replace("“",'"').replace("”",'"'),voice=NAME[v],speed=1.0))
+        text=text if text[-1] in ".?!," else text+"."; r=list(pipe(text.replace("’","'").replace("“",'"').replace("”",'"'),voice=NAME[v],speed=1.0))
         a=np.concatenate([x.audio.numpy() for x in r]); k=np.where(np.abs(a)>0.008)[0]
         sf.write(f"{tmp}/a.wav",a[max(0,k[0]-1200):k[-1]+2400],24000)
         for f,pre in ((name,""),(name+"_slow","atempo=.78,"))[:2 if slow else 1]:

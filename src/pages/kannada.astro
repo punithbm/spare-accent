@@ -2,6 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Voice from '../components/Voice.astro';
 import topics from '../data/kannada.json';
+const levels = [
+  { n: 1, name: 'ಪದಗಳು', say: 'ಒಂದೊಂದೇ ಪದ ಕಲಿಯಿರಿ' },
+  { n: 2, name: 'ಸಣ್ಣ ಮಾತು', say: 'ಎರಡು ಮೂರು ಪದಗಳ ಮಾತು' },
+  { n: 3, name: 'ವಾಕ್ಯಗಳು', say: 'ಪೂರ್ತಿ ವಾಕ್ಯ ಹೇಳಿ' },
+];
+const all = topics.map((t, i) => ({ ...t, i }));
+const total = topics.flatMap((t) => t.items).length;
 const first = topics[0].items[0];
 const rules = [
   { t: 'ಕ್ರಿಯಾಪದ ಮಧ್ಯದಲ್ಲಿ ಬರುತ್ತದೆ', kn: ['ನಾನು', 'ಕಾಫಿ', 'ಕುಡಿಯುತ್ತೇನೆ'], en: ['I', 'drink', 'coffee'], hot: [2, 1], p: 'ಕನ್ನಡದಲ್ಲಿ ಕ್ರಿಯಾಪದ ಸಾಮಾನ್ಯವಾಗಿ ಕೊನೆಗೆ ಬರುತ್ತದೆ. ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಅದು “ಯಾರು” ಮತ್ತು “ಏನು” ಇವುಗಳ ಮಧ್ಯೆ ಬರುತ್ತದೆ.' },
@@ -10,40 +17,58 @@ const rules = [
   { t: 'ಕೊನೆಯಲ್ಲಿ “ಉ” ಸೇರಿಸಬೇಡಿ', kn: ['ಬಸ್ಸು', 'ಕಾರು'], en: ['bus', 'car'], hot: [-1, -1], p: 'bus, car ತರಹದ ಪದಗಳ ಕೊನೆಗೆ “ಉ” ಸೇರಿಸಬೇಡಿ. “ಬಸ್ಸು” ಅಲ್ಲ, “ಬಸ್”.' },
 ];
 ---
-<Base title="ಕನ್ನಡದಿಂದ ಇಂಗ್ಲಿಷ್: learn spoken English through Kannada" description="ಕನ್ನಡದಲ್ಲಿ ಓದಿ, ಇಂಗ್ಲಿಷ್ ಮಾತನಾಡಲು ಕಲಿಯಿರಿ. 36 everyday English sentences for Kannada speakers, with meanings, Kannada script and audio. Free." lang="kn" data={[{ '@type': 'LearningResource', name: 'Spoken English for Kannada speakers', url: new URL('/kannada', Astro.site).href, learningResourceType: 'Practice', teaches: 'Basic spoken English', inLanguage: ['kn', 'en'], isAccessibleForFree: true, educationalLevel: 'Beginner' }]} image="/og/kannada.png">
-<div class="kn" lang="kn">
-<section class="wrap head">
-<div><p class="for" lang="en">For Kannada speakers starting English</p><h1>ಇಂಗ್ಲಿಷ್ ಮಾತನಾಡಲು ಶುರು ಮಾಡಿ</h1>
-<p class="lead">ಕನ್ನಡದಲ್ಲಿ ಓದಿ, ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಕೇಳಿ, ಜೋರಾಗಿ ಹೇಳಿ. ದಿನಕ್ಕೆ ಆರು ವಾಕ್ಯ ಸಾಕು.</p></div>
-<div lang="en" style="min-width: 0; max-width: 100%"><Voice /></div>
+<Base title="ಕನ್ನಡದಿಂದ ಇಂಗ್ಲಿಷ್: learn spoken English through Kannada" description={`ಕನ್ನಡದಲ್ಲಿ ಓದಿ, ಇಂಗ್ಲಿಷ್ ಮಾತನಾಡಲು ಕಲಿಯಿರಿ. ${total} easy English words and sentences for Kannada speakers, in three levels, with audio. Free.`} lang="kn" manifest="/kannada.webmanifest" data={[{ '@type': 'LearningResource', name: 'Spoken English for Kannada speakers', url: new URL('/kannada', Astro.site).href, learningResourceType: 'Practice', teaches: 'Basic spoken English', inLanguage: ['kn', 'en'], isAccessibleForFree: true, educationalLevel: 'Beginner' }]} image="/og/kannada.png">
+<div class="kn">
+<section class="wrap top">
+<h1>ಇಂಗ್ಲಿಷ್ ಕಲಿಯೋಣ</h1>
+<p class="lead">ಕೇಳಿ. ಜೋರಾಗಿ ಹೇಳಿ. ಮುಂದೆ ಹೋಗಿ.</p>
+<div class="levels" role="group" aria-label="ಹಂತಗಳು">{levels.map((l) => <button type="button" data-level={l.n} aria-pressed={l.n === 1 ? 'true' : 'false'}><span>ಹಂತ {l.n}</span><b>{l.name}</b></button>)}</div>
+<div class="card" data-lab>
+<div data-learn>
+<p class="where"><span data-topicname>{topics[0].name}</span><span data-count>1 / 6</span></p>
+<p class="pic" data-pic aria-hidden="true">{first.pic}</p>
+<p class="ask" data-kn tabindex="-1">{first.kn}</p>
+<p class="right" data-en lang="en">{first.right}</p>
+<p class="sound" data-sound>{first.say}</p>
+<div class="two"><button class="btn" type="button" data-hear>▶ ಕೇಳಿ</button><button class="btn sun" type="button" data-next>ಮುಂದೆ</button></div>
+<button class="back" type="button" data-back hidden>ಹಿಂದಿನದು</button>
+<details class="mic"><summary>ನನ್ನ ಧ್ವನಿ ಕೇಳಬೇಕು</summary>
+<div class="row"><button class="btn line" type="button" data-rec>ರೆಕಾರ್ಡ್ ಮಾಡಿ</button><button class="btn line" type="button" data-both disabled>ಎರಡೂ ಕೇಳಿ</button><button class="btn line" type="button" data-mine disabled>ನನ್ನದು ಮಾತ್ರ</button></div>
+<p class="small" role="status" data-note>ನಿಮ್ಮ ಧ್ವನಿ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.</p></details>
+</div>
+<div data-done hidden>
+<p class="pic" aria-hidden="true">🎉</p><p class="ask" data-well tabindex="-1">ಶಭಾಷ್!</p><p class="sound" data-welltext></p>
+<div class="stack"><button class="btn" type="button" data-play-game>ಪುಟ್ಟ ಆಟ ಆಡಿ</button><button class="btn sun" type="button" data-go-on>ಮುಂದಿನ ಪಾಠ</button><button class="btn line" type="button" data-again>ಮತ್ತೆ ಕಲಿಯಿರಿ</button></div>
+</div>
+<div data-game hidden>
+<p class="where"><span>ಕೇಳಿ, ಸರಿಯಾದ ಅರ್ಥ ಒತ್ತಿ</span><span data-gcount>1 / 6</span></p>
+<button class="btn wide" type="button" data-ghear>▶ ಮತ್ತೆ ಕೇಳಿ</button>
+<div class="stack" data-choices></div>
+<p class="sound" role="status" data-gsay></p>
+<button class="back" type="button" data-gquit>ಆಟ ನಿಲ್ಲಿಸಿ</button>
+</div>
+</div>
+<p class="saved">ನೀವು ಕಲಿತದ್ದು ಈ ಫೋನ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತದೆ. ನಾಳೆ ಅಲ್ಲಿಂದಲೇ ಶುರು ಮಾಡಿ.</p>
 </section>
 <section class="navy">
-<div class="wrap board">
-<div class="topics" role="group" aria-label="ವಿಷಯಗಳು">{topics.map((t, i) => <button type="button" data-topic={i} aria-pressed={i === 0 ? 'true' : 'false'}><span>{t.name}</span><small>0 / {t.items.length}</small></button>)}</div>
-<div class="card" data-lab>
-<label><input type="checkbox" data-hide> ಇಂಗ್ಲಿಷ್ ಮರೆಮಾಡಿ, ನಾನೇ ಹೇಳುತ್ತೇನೆ</label>
-<p class="ask" data-kn tabindex="-1">{first.kn}</p>
-<button class="btn" type="button" data-show hidden>ಉತ್ತರ ನೋಡಿ</button>
-<div data-answer>
-<p class="right" data-en lang="en">{first.right}</p><p class="plain" data-sound>{first.say}</p>
-<div class="row"><button class="btn" type="button" data-play="/media/m/kannada/1.m4a">ಕೇಳಿ</button><button class="btn line" type="button" data-play="/media/m/kannada/1_slow.m4a">ನಿಧಾನವಾಗಿ</button><button class="btn line" type="button" data-rec>ರೆಕಾರ್ಡ್ ಮಾಡಿ</button><button class="btn line" type="button" data-both disabled>ಎರಡೂ ಕೇಳಿ</button><button class="btn line" type="button" data-mine disabled>ನನ್ನದು ಮಾತ್ರ</button></div>
-<p class="small" role="status" data-note>ನಿಮ್ಮ ಧ್ವನಿ ರೆಕಾರ್ಡ್ ಮಾಡಿ, ಹೋಲಿಸಿ ನೋಡಿ. ಅದು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.</p>
-</div>
-<div><button class="btn sun" type="button" data-next>ಮುಂದಿನ ವಾಕ್ಯ</button></div>
-</div>
+<div class="wrap">
+<h2>ಪಾಠಗಳು</h2>
+{levels.map((l) => <div data-lessons={l.n} hidden={l.n !== 1}><p class="lead">{l.say}</p><div class="lessons">{all.filter((t) => t.level === l.n).map((t) => <button type="button" data-topic={t.i} aria-pressed={t.i === 0 ? 'true' : 'false'}><span>{t.name}</span><small>0 / {t.items.length}</small></button>)}</div></div>)}
+<p class="lead vlead">ಯಾರ ಧ್ವನಿ ಬೇಕು?</p>
+<div class="vwrap"><Voice m="ಗಂಡು ಧ್ವನಿ" f="ಹೆಣ್ಣು ಧ್ವನಿ" label="ಧ್ವನಿ" /></div>
 </div>
 </section>
 <section class="white">
 <div class="wrap">
-<h2>ಈ ನಾಲ್ಕು ನೆನಪಿಡಿ</h2>
+<h2>ಎಲ್ಲ ಪದಗಳು ಮತ್ತು ವಾಕ್ಯಗಳು</h2>
+<div class="all">{topics.map((t) => <details><summary>ಹಂತ {t.level}: {t.name}</summary><ul>{t.items.map((s) => <li><div><p>{s.kn}</p><p class="now" lang="en">{s.right}</p><p class="was">{s.say}</p></div><button class="btn line" type="button" data-play={`/media/m/kannada/${s.id}.m4a`} aria-label={`ಕೇಳಿ: ${s.right}`}>ಕೇಳಿ</button></li>)}</ul></details>)}
+<details><summary>ಹಂತ 3ಕ್ಕೆ ಸಹಾಯ: ನಾಲ್ಕು ಸುಲಭ ನಿಯಮ</summary>
 <div class="rules">{rules.map((r) => <div><h3>{r.t}</h3>
 <p class="words">{r.kn.map((w, i) => <Fragment><span class:list={[i === r.hot[0] && 'hot']}>{w}</span>{' '}</Fragment>)}</p>
 <p class="words en" lang="en">{r.en.map((w, i) => <Fragment><span class:list={[i === r.hot[1] && 'hot']}>{w}</span>{' '}</Fragment>)}</p>
-<p>{r.p}</p></div>)}</div>
-<h2>ಎಲ್ಲಾ 36 ವಾಕ್ಯಗಳು</h2>
-<div class="all">{topics.map((t) => <details><summary>{t.name}</summary><ul>{t.items.map((s) => <li><div><p>{s.kn}</p><p class="now" lang="en">{s.right}</p><p class="was">{s.say}</p></div><button class="btn line" type="button" data-play={`/media/m/kannada/${s.id}.m4a`} aria-label={`ಕೇಳಿ: ${s.right}`}>ಕೇಳಿ</button></li>)}</ul></details>)}</div>
+<p>{r.p}</p></div>)}</div></details></div>
 <p class="small more">ಕನ್ನಡ ಲಿಪಿಯಲ್ಲಿರುವ ಉಚ್ಚಾರಣೆ ಅಂದಾಜು ಮಾತ್ರ. ಸರಿಯಾದ ಧ್ವನಿಗಾಗಿ “ಕೇಳಿ” ಒತ್ತಿ.</p>
-<div class="row"><a class="btn" href="/conversations">ಮುಂದೆ: ಸಂಭಾಷಣೆ ಅಭ್ಯಾಸ</a><a class="btn line" href="/speaking">ವಾಕ್ಯ ಸರಿಪಡಿಸಿ</a><button class="btn line" type="button" data-share="ಕನ್ನಡದಲ್ಲಿ ಓದಿ, ಉಚಿತವಾಗಿ ಇಂಗ್ಲಿಷ್ ಮಾತನಾಡಲು ಕಲಿಯಿರಿ.">ಸ್ನೇಹಿತರಿಗೆ ಕಳುಹಿಸಿ</button></div>
+<div class="row"><button class="btn" type="button" data-share="ಕನ್ನಡದಲ್ಲಿ ಓದಿ, ಸುಲಭವಾಗಿ ಇಂಗ್ಲಿಷ್ ಮಾತನಾಡಲು ಕಲಿಯಿರಿ. ಉಚಿತ.">ಸ್ನೇಹಿತರಿಗೆ ಕಳುಹಿಸಿ</button><a class="btn line" href="/conversations">ಹಂತ 3 ಮುಗಿಯಿತೇ? ಸಂಭಾಷಣೆ ಅಭ್ಯಾಸ</a></div>
 </div>
 </section>
 </div>
@@ -51,51 +76,106 @@ const rules = [
 <script>
 import '../scripts/share.js';
 import topics from '../data/kannada.json';
-import { play } from '../scripts/clips.js';
+import { play, stop } from '../scripts/clips.js';
 import { lab } from '../scripts/lab.js';
-const KEY = 'spare-accent-kannada', $ = (s) => document.querySelector(s);
-const buttons = [...document.querySelectorAll('[data-topic]')], clips = [...document.querySelectorAll('[data-lab] [data-play]')], hide = $('[data-hide]');
-let seen = new Set(), t = 0, i = 0;
+const KEY = 'spare-accent-kannada', $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+let seen = new Set(), t = 0, i = 0, step = 0, timer;
 try { const a = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(a)) seen = new Set(a); } catch { /* private mode */ }
-const item = () => topics[t].items[i], src = () => `/media/m/kannada/${item().id}.m4a`;
-const rec = lab($('[data-lab]'), src, 'ಆಯಿತು. ಎರಡನ್ನೂ ಕೇಳಿ, ಹೋಲಿಸಿ ನೋಡಿ.', {
-  rec: 'ರೆಕಾರ್ಡ್ ಮಾಡಿ', stop: 'ನಿಲ್ಲಿಸಿ', again: 'ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ', now: 'ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ. ವಾಕ್ಯ ಹೇಳಿ, ನಂತರ “ನಿಲ್ಲಿಸಿ” ಒತ್ತಿ.',
+const src = (s, slow) => `/media/m/kannada/${s.id}${slow ? '_slow' : ''}.m4a`;
+const item = () => topics[t].items[i];
+const rec = lab($('[data-lab]'), () => src(item()), 'ಆಯಿತು. ಈಗ “ಎರಡೂ ಕೇಳಿ” ಒತ್ತಿ.', {
+  rec: 'ರೆಕಾರ್ಡ್ ಮಾಡಿ', stop: 'ನಿಲ್ಲಿಸಿ', again: 'ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ', now: 'ಈಗ ಹೇಳಿ. ಹೇಳಿ ಮುಗಿದ ಮೇಲೆ “ನಿಲ್ಲಿಸಿ” ಒತ್ತಿ.',
   old: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ರೆಕಾರ್ಡ್ ಆಗುವುದಿಲ್ಲ. Chrome ಅಥವಾ Safari ಬಳಸಿ.', none: 'ಈ ಸಾಧನದಲ್ಲಿ ಮೈಕ್ ಸಿಗಲಿಲ್ಲ.',
   block: 'ಮೈಕ್‌ಗೆ ಅನುಮತಿ ಇಲ್ಲ. ಬ್ರೌಸರ್ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಅನುಮತಿ ಕೊಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', empty: 'ಏನೂ ರೆಕಾರ್ಡ್ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.', fail: 'ರೆಕಾರ್ಡ್ ಶುರುವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
 });
-const open = (n) => Math.max(0, topics[n].items.findIndex((s) => !seen.has(s.id)));
-const counts = () => buttons.forEach((b, n) => { b.querySelector('small').textContent = `${topics[n].items.filter((s) => seen.has(s.id)).length} / ${topics[n].items.length}`; });
-const mark = () => { seen.add(item().id); try { localStorage.setItem(KEY, JSON.stringify([...seen])); } catch { /* private mode */ } counts(); };
-const reveal = (on) => { $('[data-answer]').hidden = !on; $('[data-show]').hidden = on; };
-function show(nt, ni) {
-  t = nt; i = ni; const s = item();
-  buttons.forEach((b, n) => b.setAttribute('aria-pressed', String(n === t)));
-  $('[data-kn]').textContent = s.kn; $('[data-en]').textContent = s.right; $('[data-sound]').textContent = s.say;
-  clips[0].dataset.play = src(); clips[1].dataset.play = src().replace('.m4a', '_slow.m4a');
-  $('[data-next]').textContent = i < topics[t].items.length - 1 ? 'ಮುಂದಿನ ವಾಕ್ಯ' : 'ಮುಂದಿನ ವಿಷಯ';
-  rec.reset(); reveal(!hide.checked);
+// step goes up on every press, so a slow clip or a pause from before never talks over the new one.
+const halt = () => { step++; clearTimeout(timer); };
+const later = (ms, f) => { timer = setTimeout(f, ms); };
+async function hear(s) {
+  halt(); rec.finish(); const now = step;
+  if (await play(src(s, true)) && now === step) later(500, () => play(src(s)));
 }
-buttons.forEach((b, n) => b.addEventListener('click', () => { show(n, open(n)); $('[data-lab]').scrollIntoView({ block: 'nearest' }); }));
-hide.addEventListener('change', () => { rec.reset(); reveal(!hide.checked); });
-clips.forEach((b) => b.addEventListener('click', mark));
-$('[data-show]').addEventListener('click', () => { reveal(true); mark(); clips[0].focus({ preventScroll: true }); play(src()); });
-$('[data-next]').addEventListener('click', () => {
-  if (i < topics[t].items.length - 1) show(t, i + 1); else { const n = (t + 1) % topics.length; show(n, open(n)); }
-  $('[data-kn]').focus({ preventScroll: true }); $('[data-lab]').scrollIntoView({ block: 'nearest' });
-  if (!hide.checked) { mark(); play(src()); }
-});
+const face = (name) => ['learn', 'done', 'game'].forEach((x) => { $(`[data-${x}]`).hidden = x !== name; });
+const bring = (el) => { el.focus({ preventScroll: true }); $('[data-lab]').scrollIntoView({ block: 'nearest' }); };
+const mark = () => { seen.add(item().id); try { localStorage.setItem(KEY, JSON.stringify([...seen])); } catch { /* private mode */ } counts(); };
+const counts = () => $$('[data-topic]').forEach((b) => { const x = topics[b.dataset.topic].items; b.querySelector('small').textContent = `${x.filter((s) => seen.has(s.id)).length} / ${x.length}`; });
+const open = (n) => Math.max(0, topics[n].items.findIndex((s) => !seen.has(s.id)));
+function show(nt, ni) {
+  halt(); t = nt; i = ni; const s = item(), lv = String(topics[t].level);
+  $$('[data-topic]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.topic) === t)));
+  $$('[data-level]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.level === lv)));
+  $$('[data-lessons]').forEach((d) => { d.hidden = d.dataset.lessons !== lv; });
+  $('[data-topicname]').textContent = topics[t].name; $('[data-count]').textContent = `${i + 1} / ${topics[t].items.length}`;
+  $('[data-pic]').textContent = s.pic ?? ''; $('[data-pic]').hidden = !s.pic;
+  $('[data-kn]').textContent = s.kn; $('[data-en]').textContent = s.right; $('[data-sound]').textContent = s.say;
+  $('[data-back]').hidden = i === 0; rec.reset(); face('learn');
+}
+const go = (nt, ni) => { show(nt, ni); bring($('[data-kn]')); hear(item()); };
+function finished(text) {
+  halt(); stop(); rec.reset(); $('[data-welltext]').textContent = text; face('done');
+  $('[data-go-on]').textContent = t === topics.length - 1 ? 'ಮೊದಲಿನಿಂದ ಶುರು ಮಾಡಿ' : topics[t + 1].level !== topics[t].level ? `ಹಂತ ${topics[t + 1].level}ಕ್ಕೆ ಹೋಗಿ` : 'ಮುಂದಿನ ಪಾಠ';
+  bring($('[data-well]'));
+}
+$('[data-hear]').addEventListener('click', () => { mark(); hear(item()); });
+$('[data-next]').addEventListener('click', () => { mark(); if (i < topics[t].items.length - 1) go(t, i + 1); else finished(`${topics[t].name}: ಪಾಠ ಮುಗಿಯಿತು.`); });
+$('[data-back]').addEventListener('click', () => go(t, i - 1));
+$('[data-again]').addEventListener('click', () => go(t, 0));
+$('[data-go-on]').addEventListener('click', () => { const n = (t + 1) % topics.length; go(n, open(n)); });
+$$('[data-topic]').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.topic), open(b.dataset.topic))));
+$$('[data-level]').forEach((b) => b.addEventListener('click', () => {
+  const mine = topics.map((x, n) => n).filter((n) => String(topics[n].level) === b.dataset.level);
+  const n = mine.find((k) => topics[k].items.some((s) => !seen.has(s.id))) ?? mine[0]; stop(); show(n, open(n));
+}));
+$$('[data-rec], [data-both], [data-mine], [data-play], [data-voice]').forEach((b) => b.addEventListener('click', halt, { capture: true }));
+
+// The game: hear the English, press the Kannada meaning.
+const mix = (a) => { const b = [...a]; for (let k = b.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [b[k], b[r]] = [b[r], b[k]]; } return b; };
+let order = [], q = 0;
+function ask() {
+  const s = order[q]; $('[data-gcount]').textContent = `${q + 1} / ${order.length}`; $('[data-gsay]').textContent = '';
+  const box = $('[data-choices]'); box.textContent = '';
+  for (const c of mix([s, ...mix(topics[t].items.filter((x) => x.id !== s.id && x.kn !== s.kn)).slice(0, 2)])) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'choice'; b.dataset.right = c.id === s.id ? '1' : '';
+    b.textContent = c.pic ? `${c.pic}  ${c.kn}` : c.kn;
+    b.addEventListener('click', () => {
+      if (c.id !== s.id) { b.disabled = true; $('[data-gsay]').textContent = 'ಅದಲ್ಲ. ಮತ್ತೆ ಕೇಳಿ.'; hear(s); return; }
+      halt(); stop(); b.classList.add('yes'); box.querySelectorAll('button').forEach((x) => { x.disabled = true; });
+      $('[data-gsay]').textContent = `ಸರಿ! ${s.right}`;
+      later(1600, () => { q++; if (q < order.length) { ask(); hear(order[q]); } else finished('ಆಟ ಮುಗಿಯಿತು. ಚೆನ್ನಾಗಿ ಆಡಿದಿರಿ.'); });
+    });
+    box.append(b);
+  }
+}
+$('[data-play-game]').addEventListener('click', () => { order = mix(topics[t].items); q = 0; face('game'); ask(); bring($('[data-ghear]')); hear(order[0]); });
+$('[data-ghear]').addEventListener('click', () => { if (!$('.yes')) hear(order[q]); });
+$('[data-gquit]').addEventListener('click', () => { stop(); show(t, 0); });
+
 counts(); const at = Math.max(0, topics.findIndex((x) => x.items.some((s) => !seen.has(s.id)))); show(at, open(at));
 </script>
 <style>
-.kn { font-family: 'Rethink Sans Variable', 'Noto Sans Kannada', 'Kannada Sangam MN', 'Nirmala UI', Tunga, system-ui, sans-serif }
+.kn { font-size: 20px; line-height: 1.6; overflow-wrap: break-word }
 /* Kannada letters stack above and below the line and must not be squeezed together. */
-h1, h2 { letter-spacing: 0; line-height: 1.3 } h1 { font-size: clamp(28px, 5vw, 58px) } .kn { overflow-wrap: anywhere } .for { font-weight: 700 }
-.lead, .small { line-height: 1.6 } .topics button { line-height: 1.5 }
-label { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 600; cursor: pointer } input { width: 22px; height: 22px; flex: none; accent-color: var(--ink) }
-.ask { font-size: clamp(24px, 3vw, 34px); font-weight: 700; line-height: 1.45 } .ask:focus { outline: none } .card { gap: 20px } .card > .btn { align-self: flex-start }
-.right { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; line-height: 1.15; color: var(--red); text-wrap: balance } .card .plain { margin: 10px 0 24px; line-height: 1.5 } .card .small { margin-top: 16px; color: var(--grey) }
-.rules { margin: 28px 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)) } .rules > div { background: var(--mist); border-radius: 20px; padding: 22px }
-h3 { margin: 0 0 14px; font-size: 20px; line-height: 1.4 } .words { font-size: 21px; font-weight: 700; line-height: 1.5 } .en { margin-bottom: 14px; font-size: 24px } .hot { color: var(--red) } .more { margin-bottom: 20px }
-.all { margin: 16px 0 28px } details { border-top: 2px solid var(--mist) } summary { padding: 18px 0; font-size: 20px; font-weight: 700; cursor: pointer } summary:hover { color: var(--red) }
-ul { list-style: none; margin: 0 0 24px; padding: 0 } li { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; padding: 14px 0 } li > div { flex: 1 1 200px; min-width: 0 } .now { font-size: 20px; font-weight: 700 } .was { color: var(--grey) }
+h1, h2 { letter-spacing: 0; line-height: 1.3 } h1 { font-size: clamp(32px, 5vw, 54px) } .lead { line-height: 1.6 }
+.top { padding-top: 4px; padding-bottom: 40px; max-width: 688px } .top .lead { font-weight: 600 }
+.levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 }
+.levels button { border: 2px solid var(--ink); background: none; border-radius: 18px; padding: 8px 4px; min-height: 68px; line-height: 1.35 } .levels span { display: block; font-size: 16px } .levels b { font-size: 18px }
+.levels [aria-pressed=true] { background: var(--ink); color: #fff }
+.card { background: #fff; border-radius: 28px; padding: 20px; text-align: center }
+.card :focus-visible { outline-color: var(--red) } .card [tabindex]:focus { outline: none }
+.where { display: flex; justify-content: space-between; gap: 12px; font-size: 18px; font-weight: 600; color: var(--grey); text-align: left }
+.pic { font-size: 76px; line-height: 1.25; font-weight: 800 } .ask { font-size: clamp(28px, 7vw, 38px); font-weight: 700; line-height: 1.4; margin-top: 8px }
+.right { font-size: clamp(34px, 9vw, 52px); font-weight: 800; line-height: 1.15; color: var(--red); text-wrap: balance; margin: 6px 0 } .sound { font-size: 24px; font-weight: 600; line-height: 1.5; min-height: 1.5em }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px } .two .btn, .wide, .stack .btn { min-height: 68px; font-size: 24px; padding-inline: 12px } .wide { width: 100%; margin-top: 14px }
+.stack { display: grid; gap: 12px; margin-top: 18px } .stack :global(.choice) { min-height: 72px; border: 2px solid var(--ink); border-radius: 20px; background: #fff; font-size: 24px; font-weight: 700; line-height: 1.35; padding: 10px 14px } .stack :global(.choice:disabled) { opacity: .4 } .stack :global(.choice.yes) { background: var(--sun); opacity: 1 }
+.back { border: 0; background: none; min-height: 48px; margin-top: 8px; padding: 8px 16px; font-weight: 600; text-decoration: underline } .back[hidden] { display: none }
+.mic { margin-top: 8px; text-align: left } .mic .small { margin-top: 12px } .mic .row { margin-top: 6px }
+.saved { margin-top: 16px; font-size: 17px }
+.lessons { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-top: 16px } .lessons button { min-height: 64px; border: 2px solid #5A5470; border-radius: 18px; background: none; color: #fff; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; text-align: left; line-height: 1.4 } .lessons small { flex: none; font-size: 16px; font-weight: 500 }
+.lessons [aria-pressed=true] { background: var(--sun); border-color: var(--sun); color: var(--ink) }
+.vlead { margin-top: 32px } .vwrap { background: var(--sun); color: var(--ink); border-radius: 999px; width: 310px; max-width: 100%; margin-top: 12px } .vwrap :global(.voice.voice) { margin: 0 }
+details { border-top: 2px solid var(--mist) } summary { padding: 16px 0; font-size: 20px; font-weight: 700; cursor: pointer; line-height: 1.5 } summary:hover { color: var(--red) }
+.all { margin: 20px 0 24px } ul { list-style: none; margin: 0 0 20px; padding: 0 } li { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 12px 0 } li > div { min-width: 0 } li .btn { flex: none } .now { font-size: 22px; font-weight: 700 } .was { color: var(--grey) } .more { margin-bottom: 20px }
+.rules { margin: 8px 0 24px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)) } .rules > div { background: var(--mist); border-radius: 20px; padding: 22px }
+h3 { margin: 0 0 14px; font-size: 20px; line-height: 1.4 } .words { font-size: 21px; font-weight: 700; line-height: 1.5 } .en { margin-bottom: 14px; font-size: 24px } .hot { color: var(--red) }
+@media (min-width: 560px) { .card { padding: 32px 40px } .levels b { font-size: 21px } }
 </style>
